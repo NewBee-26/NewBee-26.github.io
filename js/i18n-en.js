@@ -95,8 +95,8 @@ window.TH_I18N_EN = {
     "(3 s to walk over, 4 s to linger, 3 s to walk back). When the exclamation mark lights up, stand up quickly—getting caught costs 50 coins and confiscates your catch.\\n②",
   "：按 F 摘玉米（20 金币）和白菜（15 金币），田主每 10 秒出门巡查，被抓扣 100 金币。\\n③":
     ": Press F to pick corn (20 coins) and cabbages (15 coins). The field owner patrols every 10 s; getting caught costs 100 coins.\\n③",
-  "把 ⟦EXPR⟧ 个作物安全带回（玉米 ⟦EXPR⟧ · 白菜 ⟦EXPR⟧），去广场小商摊卖个好价钱吧":
-    "Get your ⟦EXPR⟧ crops safely back (corn ⟦EXPR⟧ · cabbage ⟦EXPR⟧) and sell them for a good price at the plaza market stall",
+  "这 ⟦EXPR⟧ 个作物安全了（袋里玉米 ⟦EXPR⟧ · 白菜 ⟦EXPR⟧），去广场小商摊卖个好价钱吧":
+    "Safe now: ⟦EXPR⟧ from this trip (in the bag: corn ⟦EXPR⟧ · cabbage ⟦EXPR⟧) — sell them for a good price at the plaza market stall",
   "25 秒内敲中 12 只地鼠，别敲戴警帽的诱饵鼠；拿到渔网后可挑战 25 秒敲中 20 只的鱼竿挑战。":
     "Hit 12 moles in 25 seconds—don't whack the decoy moles in police caps. Once you have the fishing net, take on the fishing rod challenge: 20 moles in 25 seconds.",
   "不过本场捡到的 ⟦EXPR⟧ 枚金币已经存进钱包（余额 ⟦EXPR⟧），可以留着去「小偷衣橱」换新装！":
@@ -201,8 +201,14 @@ window.TH_I18N_EN = {
     "A glittering pharaoh-striped headdress, a wide blue-and-gold collar and a gemstone belt—the Wardrobe's most dazzling showpiece.",
   "（300 / 390 / 500 金币，走路速度的 1.1 倍）、6 档":
     "(300 / 390 / 500 coins, 1.1× walking speed), 6 tiers of",
-  "⟦EXPR⟧ 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）⟦EXPR⟧":
-    "⟦EXPR⟧ tucked into the Thief Loot Bag! (⟦EXPR⟧/⟦EXPR⟧)⟦EXPR⟧",
+  "玉米 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）带离田地才算安全，小心田主！":
+    "Corn tucked into the Thief Loot Bag! (⟦EXPR⟧/⟦EXPR⟧) You're only safe once you leave the field — watch out for the field owner!",
+  "白菜 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）带离田地才算安全，小心田主！":
+    "Cabbage tucked into the Thief Loot Bag! (⟦EXPR⟧/⟦EXPR⟧) You're only safe once you leave the field — watch out for the field owner!",
+  "玉米 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）袋子满了，去小商摊卖掉再来":
+    "Corn tucked into the Thief Loot Bag! (⟦EXPR⟧/⟦EXPR⟧) Bag's full — sell at the market stall before stealing more",
+  "白菜 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）袋子满了，去小商摊卖掉再来":
+    "Cabbage tucked into the Thief Loot Bag! (⟦EXPR⟧/⟦EXPR⟧) Bag's full — sell at the market stall before stealing more",
   "拥有车辆后，在小镇里按 R 或点 HUD 的「载具」按钮上车 / 下车":
     "Once you own a vehicle, press R in town or tap the HUD “Vehicle” button to get in / out",
   "格纹猎鹿帽、带披肩的侦探风衣，腰间还挂着一把放大镜，没有线索能逃过你。":
@@ -221,8 +227,10 @@ window.TH_I18N_EN = {
     "⟦EXPR⟧ current paint: ⟦EXPR⟧ (⟦EXPR⟧). ⟦EXPR⟧.",
   "冰蓝色长裙配白色毛绒披肩，雪花王冠上嵌着冰晶宝石，裙摆像结了一层霜。":
     "An ice-blue gown with a white fluffy shawl, a snowflake crown set with ice-crystal gems, and a skirt that looks frost-kissed.",
-  "带着 ⟦EXPR⟧ 个作物赶紧离开田地，被抓会扣 100 金币并没收":
-    "Get out of the field with your ⟦EXPR⟧ crops—getting caught costs 100 coins and confiscates them",
+  "本趟偷的 ⟦EXPR⟧ 个作物赶紧带走，被抓会扣 100 金币并没收":
+    "Get out of the field with the ⟦EXPR⟧ crops from this trip—getting caught costs 100 coins and confiscates them",
+  "田主来了，赶紧离开田地，被抓会扣 100 金币":
+    "The owner's coming — get out of the field! Getting caught costs 100 coins",
   "白色翻领 Polo 衫配绿色滚边和袖口条纹，胸前别着一枚小网球徽章。":
     "A white collared polo with green trim and cuff stripes, plus a little tennis badge on the chest.",
   "米白中式盘扣练功服，腰间缠着红色腰带，胸口绣着一个红色「功」字纹样。":
@@ -329,7 +337,12 @@ window.TH_I18N_EN = {
     "Patrol cop on break · safe for now, next patrol in about ⟦EXPR⟧ s",
   "深棕色咖啡师围裙配奶白毛巾，围裙上绣着一杯冒热气的小咖啡。":
     "A dark brown barista apron with a cream towel and a steaming little coffee embroidered on it.",
-  "玉米 ×⟦EXPR⟧ · 白菜 ×⟦EXPR⟧⟦EXPR⟧": "Corn ×⟦EXPR⟧ · Cabbage ×⟦EXPR⟧⟦EXPR⟧",
+  "玉米 ×⟦EXPR⟧ · 白菜 ×⟦EXPR⟧ · 袋子满了，去小商摊卖掉再来":
+    "Corn ×⟦EXPR⟧ · Cabbage ×⟦EXPR⟧ · Bag's full — sell at the market stall before stealing more",
+  "玉米 ×⟦EXPR⟧ · 白菜 ×⟦EXPR⟧ · 本趟 ⟦EXPR⟧ 棵还没带离田地":
+    "Corn ×⟦EXPR⟧ · Cabbage ×⟦EXPR⟧ · This trip: ⟦EXPR⟧ — not safe until you leave the field",
+  "玉米 ×⟦EXPR⟧ · 白菜 ×⟦EXPR⟧ · 去小商摊卖":
+    "Corn ×⟦EXPR⟧ · Cabbage ×⟦EXPR⟧ · Sell at the market stall",
   "训练失败被罚 ⟦EXPR⟧ 枚金币（余额 ⟦EXPR⟧）。":
     "Training failed—fined ⟦EXPR⟧ coins (balance ⟦EXPR⟧).",
   "跑酷躲障碍、甩掉身后的警察，撞两次就被抓；沿途金币全归你。":
@@ -855,7 +868,7 @@ window.TH_I18N_EN = {
   "偷偷钓鱼中 · ⟦EXPR⟧": "Sneak fishing · ⟦EXPR⟧",
   "全部卖出 · +⟦EXPR⟧": "Sell All · +⟦EXPR⟧",
   "升级 · ⟦EXPR⟧ 金币": "Upgrade · ⟦EXPR⟧ coins",
-  "基础小偷黑袋 · 0 / 5": "Basic Loot Bag · 0 / 5",
+  "基础小偷黑袋 · 0 / 5": "Basic Thief Loot Bag · 0 / 5",
   填好后自动进入实时金币排行榜:
     "Once submitted, you'll join the live coins leaderboard",
   "套装时尚值更高，越贵的越拉风":
@@ -1901,16 +1914,13 @@ window.TH_I18N_EN = {
     "No crops yet — go steal some corn and cabbage from the private field.",
   "鱼篓空着，去镜湖禁区偷偷钓几条再来":
     "Your basket's empty — sneak a few fish out of Mirror Lake's no-fishing zone first.",
-  "容量越大，一趟能偷更多玉米和白菜":
-    "Bigger capacity means more corn and cabbage per heist.",
+  "容量越大，袋子能装更多玉米和白菜":
+    "The bigger the bag, the more corn and cabbage it holds.",
   "等级越高，镜湖偷钓每条鱼等待越短":
     "Higher levels mean shorter waits for each fish you sneak from Mirror Lake.",
   "带离田地才算安全，小心田主！":
     "You're only safe once you leave the field — watch out for the field owner!",
-  "· 袋子满了，快离田！": "· Bag's full, get out of the field!",
   "已通过 · 可再次训练": "Passed · Can train again",
-  "· 带离田地自动入库": "· Leaving the field stores it automatically",
-  "袋子满了，快带离田地": "Bag's full — leave the field now!",
   已刷新在线名单: "Online list refreshed",
   "训练屋 NO.": "Training House NO.",
   "· 已毕业！": "· Graduated!",

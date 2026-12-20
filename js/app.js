@@ -681,10 +681,10 @@
   function syncRod() {
     if (Town && Town.setRodSec) Town.setRodSec(rod >= 1 ? RODS[rod].sec : 9);
   }
-  // 同步背包模型容量（未解锁黑袋时容量 0，背包隐藏）
+  // 同步背包模型容量（未解锁黑袋时容量 0，背包隐藏）；袋子就是库存，模型显示的是袋里现有的作物
   function syncBagUi() {
     if (Town && Town.setBagVisual)
-      Town.setBagVisual(loot, bag >= 1 ? BAGS[bag].cap : 0);
+      Town.setBagVisual(cropStock, bag >= 1 ? BAGS[bag].cap : 0);
   }
   // 同步当前座驾给小镇（车 + 涂装；没有车就清空）
   function syncVehicle() {
@@ -1792,7 +1792,7 @@
         .join("");
       return `<div class="gear-col"><div class="gear-head"><b>${title}</b><small>${sub}</small></div>${rows}</div>`;
     };
-    return `<div class="gear-wrap">${col("rod", "鱼竿", "等级越高，镜湖偷钓每条鱼等待越短", RODS, rod, "竿")}${col("bag", "小偷黑袋", "容量越大，一趟能偷更多玉米和白菜", BAGS, bag, "袋")}</div>`;
+    return `<div class="gear-wrap">${col("rod", "鱼竿", "等级越高，镜湖偷钓每条鱼等待越短", RODS, rod, "竿")}${col("bag", "小偷黑袋", "容量越大，袋子能装更多玉米和白菜", BAGS, bag, "袋")}</div>`;
   }
 
   function renderShop() {
@@ -2512,7 +2512,7 @@
         return;
       }
       const cap = BAGS[bag].cap,
-        carry = loot.corn + loot.cabbage;
+        carry = (cropStock.corn || 0) + (cropStock.cabbage || 0);
       const r = Town.tryPickCrop(carry, cap);
       if (r.ok) {
         Sfx.flip();
@@ -3794,11 +3794,18 @@
         3000,
       );
     };
-    // 私人田地偷菜：被田主抓到时引来警察，扣 100 金币并没收本次全部作物
+    // 私人田地偷菜：被田主抓到时引来警察，扣 100 金币并没收本趟偷的作物；袋里之前几趟攒的不动
     Town.onFieldCaught = () => {
-      const k = (loot.corn || 0) + (loot.cabbage || 0);
-      loot.corn = 0;
-      loot.cabbage = 0;
+      let k = 0;
+      CROPS.forEach((c) => {
+        const n = loot[c.id] || 0;
+        if (n <= 0) return;
+        k += n;
+        const left = Math.max(0, (cropStock[c.id] || 0) - n);
+        if (left > 0) cropStock[c.id] = left;
+        else delete cropStock[c.id];
+        loot[c.id] = 0;
+      });
       syncBagUi();
       addCoins(-FINE_FIELD);
       saveGame();
@@ -3815,15 +3822,16 @@
       const c = cropById(kind);
       if (!c) return;
       const cap = bag >= 1 ? BAGS[bag].cap : 1;
-      const before = (loot.corn || 0) + (loot.cabbage || 0);
+      const before = (cropStock.corn || 0) + (cropStock.cabbage || 0);
       if (before >= cap) return;
-      loot[kind] = (loot[kind] || 0) + 1;
+      cropStock[kind] = (cropStock[kind] || 0) + 1;
+      loot[kind] = (loot[kind] || 0) + 1; // 本趟计数：只用于被抓时没收
       saveGame();
       Sfx.ok();
       syncBagUi();
       const after = before + 1;
       showToast(
-        `${c.name} 装进小偷黑袋！（${after}/${cap}）${after >= cap ? "袋子满了，快带离田地" : "带离田地才算安全，小心田主！"}`,
+        `${c.name} 装进小偷黑袋！（${after}/${cap}）${after >= cap ? "袋子满了，去小商摊卖掉再来" : "带离田地才算安全，小心田主！"}`,
         2400,
       );
     };
@@ -4044,32 +4052,25 @@
   function updateTownActivityUi() {
     const ls = Town.lakeState(),
       fs = Town.fieldState();
-    // 带着作物离开田地 → 自动入库；离开镜湖后“本次渔获”视为安全带回
+    // 带着作物离开田地 → 本趟计数清零（作物一直留在袋子里，离田后就不会再被没收）；离开镜湖后“本次渔获”视为安全带回
     if (!fs.inside && (loot.corn || 0) + (loot.cabbage || 0) > 0) {
-      let n = 0;
+      const n = (loot.corn || 0) + (loot.cabbage || 0);
       CROPS.forEach((c) => {
-        const k = loot[c.id] || 0;
-        if (k > 0) {
-          cropStock[c.id] = (cropStock[c.id] || 0) + k;
-          n += k;
-          loot[c.id] = 0;
-        }
+        loot[c.id] = 0;
       });
-      if (n > 0) {
-        saveGame();
-        Sfx.ok();
-        showToast(
-          `把 ${n} 个作物安全带回（玉米 ${cropStock.corn || 0} · 白菜 ${cropStock.cabbage || 0}），去广场小商摊卖个好价钱吧`,
-          2600,
-        );
-      }
+      saveGame();
+      Sfx.ok();
+      showToast(
+        `这 ${n} 个作物安全了（袋里玉米 ${cropStock.corn || 0} · 白菜 ${cropStock.cabbage || 0}），去广场小商摊卖个好价钱吧`,
+        2600,
+      );
     }
     if (!ls.inside && fishTripIds.length) {
       fishTripIds = [];
       saveGame();
     }
     syncBagUi();
-    updateBagCard();
+    updateBagCard(fs.inside);
 
     const ta = $("town-activity"),
       la = $("lake-alert");
@@ -4105,7 +4106,8 @@
         fill = ((tier + 1) / 4) * 100;
       } else if (fs.inside) {
         const cap = bag >= 1 ? BAGS[bag].cap : 0,
-          carry = (loot.corn || 0) + (loot.cabbage || 0);
+          carry = (cropStock.corn || 0) + (cropStock.cabbage || 0),
+          trip = (loot.corn || 0) + (loot.cabbage || 0);
         kind = "field";
         title = `私人田地 · 袋子 ${carry} / ${cap}`;
         if (fs.picking)
@@ -4121,7 +4123,10 @@
           showAlert = true;
           alertKind = "field";
           alertTitle = fs.alert ? "田主正在巡查！" : "田主就要出来了！";
-          alertText = `带着 ${carry} 个作物赶紧离开田地，被抓会扣 100 金币并没收`;
+          alertText =
+            trip > 0
+              ? `本趟偷的 ${trip} 个作物赶紧带走，被抓会扣 100 金币并没收`
+              : "田主来了，赶紧离开田地，被抓会扣 100 金币";
         }
       } else if (ls.inside) {
         kind = "lake";
@@ -4205,8 +4210,8 @@
     }
   }
 
-  // 左上角背包卡片：显示黑袋容量、已装玉米 / 白菜数量与格子进度
-  function updateBagCard() {
+  // 左上角背包卡片：袋子就是库存，显示黑袋容量、袋里现有玉米 / 白菜数量与格子进度
+  function updateBagCard(inField) {
     const el = $("town-bag");
     if (!el) return;
     if (bag < 1) {
@@ -4215,18 +4220,23 @@
     }
     el.classList.remove("hidden");
     const cap = BAGS[bag].cap,
-      corn = loot.corn || 0,
-      cab = loot.cabbage || 0,
-      carry = corn + cab;
+      corn = cropStock.corn || 0,
+      cab = cropStock.cabbage || 0,
+      carry = corn + cab,
+      trip = (loot.corn || 0) + (loot.cabbage || 0);
     const t = $("town-bag-title"),
       it = $("town-bag-items"),
       pips = $("town-bag-pips");
     const title = `${BAGS[bag].name} · ${carry} / ${cap}`;
     if (t && t.textContent !== title) t.textContent = title;
     const items =
-      carry > 0
-        ? `玉米 ×${corn} · 白菜 ×${cab}${carry >= cap ? " · 袋子满了，快离田！" : " · 带离田地自动入库"}`
-        : "空袋子 · 去私人田地按 F 摘玉米和白菜";
+      carry === 0
+        ? "空袋子 · 去私人田地按 F 摘玉米和白菜"
+        : carry >= cap
+          ? `玉米 ×${corn} · 白菜 ×${cab} · 袋子满了，去小商摊卖掉再来`
+          : inField && trip > 0
+            ? `玉米 ×${corn} · 白菜 ×${cab} · 本趟 ${trip} 棵还没带离田地`
+            : `玉米 ×${corn} · 白菜 ×${cab} · 去小商摊卖`;
     if (it && it.textContent !== items) it.textContent = items;
     if (pips) {
       let html = "";
