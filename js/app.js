@@ -1513,6 +1513,7 @@
     updateTownTogglesUi();
     updateWalletUi();
     updateTitleUI();
+    updateLangUi();
     updateLookModeUi();
     if (mode === "shop") {
       updateShopPreview();
@@ -1529,6 +1530,75 @@
     if (window.TH && TH.i18n) TH.i18n.setLang(nl);
     refreshAfterLang();
     return currentLang();
+  }
+
+  // ---------------- 标题页语言开关 + 首次访问语言选择 ----------------
+  // 语言记录（localStorage 的 thief_house_lang）只在用户主动切换过语言后才存在；
+  // 没有记录就视为首次访问，在标题页弹一次双语选择卡片，选完即写入记录，之后不再弹。
+  let langGateDismissed = false;
+  function langRecorded() {
+    try {
+      return !!localStorage.getItem("thief_house_lang");
+    } catch (e) {
+      return langGateDismissed; // 本地存储不可用时，本次会话内不再弹
+    }
+  }
+  function updateLangUi() {
+    const cur = currentLang();
+    const box = $("title-lang");
+    if (box)
+      box.querySelectorAll(".tl-btn").forEach((b) => {
+        const on = b.dataset.lang === cur;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+  }
+  function openLangGate() {
+    updateLangUi(); // 标题页右上角的开关始终要反映当前语言
+    const gate = $("lang-gate");
+    const title = $("title-screen");
+    if (!gate || langRecorded()) {
+      if (title) title.inert = false;
+      return;
+    }
+    // 浏览器是英文时给 English 标上“推荐”，但仍由用户自己点选，不自动切换
+    const nav = String(
+      (navigator.languages && navigator.languages[0]) ||
+        navigator.language ||
+        "",
+    ).toLowerCase();
+    const rec = nav.indexOf("en") === 0 ? "en" : "zh";
+    let recBtn = null;
+    gate.querySelectorAll(".lg-opt").forEach((b) => {
+      const on = b.dataset.lang === rec;
+      b.classList.toggle("rec", on);
+      if (on) recBtn = b;
+    });
+    gate.classList.remove("hidden");
+    if (title) title.inert = true; // 卡片打开期间，键盘也不能绕过它去点标题页按钮
+    if (recBtn)
+      try {
+        recBtn.focus({ preventScroll: true });
+      } catch (e) {
+        /* 忽略 */
+      }
+  }
+  function closeLangGate() {
+    const gate = $("lang-gate");
+    if (gate) gate.classList.add("hidden");
+    const title = $("title-screen");
+    if (title) title.inert = false;
+    langGateDismissed = true;
+  }
+  function chooseLangAtGate(lang) {
+    const nl = setLangUi(lang);
+    // 选中文时语言没变，i18n 不会写记录；这里补写一条，保证下次打开不再弹卡片
+    try {
+      localStorage.setItem("thief_house_lang", nl);
+    } catch (e) {
+      /* 忽略：存储不可用时靠 langGateDismissed 兜底 */
+    }
+    closeLangGate();
   }
 
   function openPauseModal(kind) {
@@ -2977,6 +3047,7 @@
     document.body.dataset.mode = "title";
     Town.showTitle();
     updateTitleUI();
+    openLangGate();
     freeHintUntil = 0;
     lockKey = "";
     updateLockUi();
@@ -4465,6 +4536,23 @@
         e.stopPropagation();
         Sfx.click();
         openSettingsModal();
+      });
+    const langBox = $("title-lang");
+    if (langBox)
+      langBox.addEventListener("click", (e) => {
+        const b = e.target.closest(".tl-btn");
+        if (!b) return;
+        e.stopPropagation();
+        Sfx.click();
+        setLangUi(b.dataset.lang);
+      });
+    const langGate = $("lang-gate");
+    if (langGate)
+      langGate.addEventListener("click", (e) => {
+        const b = e.target.closest(".lg-opt");
+        if (!b) return;
+        Sfx.click();
+        chooseLangAtGate(b.dataset.lang);
       });
     const stTown = $("town-settings-btn");
     if (stTown)
@@ -6667,6 +6755,17 @@
             ? $("town-settings-btn").textContent
             : "",
           activeOption: btn ? btn.textContent : "",
+          gateOpen: !!(
+            $("lang-gate") && !$("lang-gate").classList.contains("hidden")
+          ),
+          gateRec: (function () {
+            const r = document.querySelector("#lang-gate .lg-opt.rec");
+            return r ? r.dataset.lang : "";
+          })(),
+          pillActive: (function () {
+            const a = document.querySelector("#title-lang .tl-btn.active");
+            return a ? a.dataset.lang : "";
+          })(),
           dict: window.TH_I18N_EN ? Object.keys(window.TH_I18N_EN).length : 0,
         };
       },

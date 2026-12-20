@@ -36,6 +36,11 @@
     </div>
   </div>
   <div class="title-bottom">WASD / 方向键 移动 · Shift 跑步 · R 上下车 · 晃动鼠标或触控板双指环视 · 单击定格视角 · V 切换视角 · 金色光环处按 F 乘坐或互动</div>
+  <!-- 标题页常驻语言开关：两种语言各写各的，不随当前语言翻译 -->
+  <div class="title-lang" id="title-lang" data-no-i18n role="group" aria-label="语言 / Language">
+    <button class="tl-btn" type="button" data-lang="zh">中文</button>
+    <button class="tl-btn" type="button" data-lang="en">English</button>
+  </div>
 </section>
 
 <!-- ============ 学员登记 ============ -->
@@ -397,6 +402,29 @@
     <div class="casino-foot" aria-hidden="true"><span>♦</span> 好运娱乐场 · 小赌怡情 · 理性游戏 <span>♦</span></div>
   </div>
 </section>
+
+<!-- ============ 首次访问：语言选择（选完记住，之后不再弹） ============ -->
+<div id="lang-gate" class="lang-gate hidden" data-no-i18n role="dialog" aria-modal="true" aria-label="选择语言 / Choose your language">
+  <div class="lg-card">
+    <div class="lg-kicker">LANGUAGE · 语言</div>
+    <h2 class="lg-title">选择语言<span>Choose your language</span></h2>
+    <div class="lg-opts">
+      <button class="lg-opt" type="button" data-lang="zh">
+        <em class="lg-rec">推荐 · Recommended</em>
+        <span class="lg-badge">中</span>
+        <b>中文</b>
+        <small>简体中文</small>
+      </button>
+      <button class="lg-opt" type="button" data-lang="en">
+        <em class="lg-rec">推荐 · Recommended</em>
+        <span class="lg-badge">EN</span>
+        <b>English</b>
+        <small>English</small>
+      </button>
+    </div>
+    <p class="lg-foot">之后可以在标题页右上角或「设置」里随时修改。<br>You can change this anytime from the title screen or Settings.</p>
+  </div>
+</div>
 
 <!-- ============ 弹窗 / 提示 ============ -->
 <div id="modal-layer" class="modal-layer hidden">
