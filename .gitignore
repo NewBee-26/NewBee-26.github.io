@@ -1,11 +1,5 @@
 # ---- 联机/后端相关，不进仓库 ----
-server.js
-Dockerfile
-start-public.sh
-bin/
-functions/
-db/
-data/
+backend/
 
 # ---- 重复构建产物 ----
 dist/
