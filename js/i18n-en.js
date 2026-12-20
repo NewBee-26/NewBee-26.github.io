@@ -704,6 +704,27 @@ window.TH_I18N_EN = {
     "No coins picked up this round. Wallet balance: ⟦EXPR⟧",
   "沿着石板路，找一栋亮着灯的屋子开始训练":
     "Follow the cobblestone path and find a lit-up house to start training",
+  "⟦EXPR⟧ 米": "⟦EXPR⟧ m",
+  "下一站 · 躲避警察 · 走到门口自动进入":
+    "Next stop · Evade the Cops · Walk to the door to enter automatically",
+  "下一站 · 打地鼠 · 走到门口自动进入":
+    "Next stop · Whack-a-Mole · Walk to the door to enter automatically",
+  "下一站 · 气球射击 · 走到门口自动进入":
+    "Next stop · Balloon Shooting · Walk to the door to enter automatically",
+  "下一站 · 找出不同 · 走到门口自动进入":
+    "Next stop · Spot the Difference · Walk to the door to enter automatically",
+  "下一站 · 记忆翻牌 · 走到门口自动进入":
+    "Next stop · Memory Match · Walk to the door to enter automatically",
+  "下一站：01 闪避训练屋（地图左下 · 蓝屋顶），跟着光柱走":
+    "Next stop: 01 Dodge Training House (bottom left of the map · blue roof) — follow the beam",
+  "下一站：02 反应训练屋（地图正左 · 橙屋顶），跟着光柱走":
+    "Next stop: 02 Reaction Training House (left center of the map · orange roof) — follow the beam",
+  "下一站：03 神射训练屋（地图左上 · 青绿屋顶），跟着光柱走":
+    "Next stop: 03 Sharpshooter Training House (top left of the map · teal roof) — follow the beam",
+  "下一站：04 细节训练屋（地图右上 · 紫屋顶），跟着光柱走":
+    "Next stop: 04 Detail Training House (top right of the map · purple roof) — follow the beam",
+  "下一站：05 记忆训练屋（地图正右 · 粉屋顶），跟着光柱走":
+    "Next stop: 05 Memory Training House (right center of the map · pink roof) — follow the beam",
   "深邃的暗夜黑配金色拉花，低调又有气场。":
     "Deep midnight black with gold accents — understated yet commanding.",
   "点错会扣 3 秒，已找到的会用圆圈标出":

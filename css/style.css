@@ -589,9 +589,10 @@ body[data-mode="shop"] #scene{cursor:default;}
   .theme-chip{font-size:12.5px;padding:7px 4px;}
   .theme-chip small{font-size:9.5px;}
 }
-#town-hud .lock-banner{bottom:106px;}
+/* 操作提示横幅要浮在底部提示条上方，不能盖住提示条的标题 */
+#town-hud .lock-banner{bottom:143px;}
 @media (max-width: 980px){
-  #town-hud .lock-banner{bottom:124px;}
+  #town-hud .lock-banner{bottom:158px;}
 }
 
 /* ---------------- 学员登记（浅色纸风） ---------------- */
@@ -786,6 +787,11 @@ body[data-mode="shop"] #scene{cursor:default;}
   font-size:15px;font-weight:900;color:#1b1730;line-height:1;box-shadow:0 2px 0 rgba(138,74,18,.42);}
 .town-hint[data-state="near"]{box-shadow:0 5px 0 rgba(146,112,66,.38),inset 0 0 0 2px rgba(255,255,255,.75),0 0 0 3px rgba(255,201,74,.75);animation:questFloat 1.5s ease-in-out infinite;}
 .town-hint[data-state="near"] .qb-dist{color:#1b1730;background:var(--hc);border-color:#1b1730;}
+/* 指引状态：离屋子还远，指向下一栋要去的训练屋 */
+.town-hint[data-state="goal"]{box-shadow:0 5px 0 rgba(146,112,66,.38),inset 0 0 0 2px rgba(255,255,255,.75),0 0 0 3px rgba(255,201,74,.55);}
+.town-hint[data-state="goal"] .qb-dist{color:#1b1730;background:var(--hc);border-color:#1b1730;}
+.town-hint[data-state="goal"] .hint-arrow{animation:goalNudge 1.1s ease-in-out infinite;}
+@keyframes goalNudge{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
 @keyframes questFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
 .town-bottom .key-guide{color:#4a4058;text-shadow:none;background:rgba(255,250,240,.9);border:2px solid #d9c6a2;border-radius:999px;padding:4px 16px;
   box-shadow:0 3px 0 rgba(146,112,66,.22);font-size:12px;line-height:1.9;}
@@ -865,6 +871,7 @@ body[data-mode="shop"] #scene{cursor:default;}
   .town-bottom{bottom:8px;gap:6px;}
   .town-bottom .key-guide{font-size:10.5px;padding:3px 12px;line-height:1.8;}
   .town-bottom .key-guide kbd{font-size:9.5px;padding:1px 4px;min-width:16px;}
+  .toast{white-space:normal;width:max-content;max-width:92vw;border-radius:16px;text-align:center;line-height:1.45;}
 }
 
 /* 软件渲染低画质模式：去掉开销很大的毛玻璃 */

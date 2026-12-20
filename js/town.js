@@ -173,6 +173,10 @@
     petYaw = 0,
     petPhase = 0;
   let nearestInfo = null;
+  // 新手指引：下一栋要去的训练屋上方那道光柱
+  let goalBeam = null,
+    goalBeamT = 0,
+    goalBeamKey = "";
   // 第三视角 / 乘坐 / 交互点
   let playerRig = null,
     playerAvatar = null,
@@ -7422,6 +7426,7 @@
     buildMarketNpcs();
     buildPet();
     batchStatic();
+    buildGoalBeam();
     applySky(skyMode);
     applySeasonVisual();
     updateCamera(0);
@@ -8253,6 +8258,144 @@
     return best;
   }
 
+  // 新手指引目标：按编号顺序取第一栋还没通关的训练屋（01 → 05），五栋全通后没有目标
+  function goalInfo() {
+    for (let i = 0; i < houses.length; i++) {
+      const h = houses[i];
+      if (!TH.houseByKey[h.def.key] || completedSet.has(h.def.key)) continue;
+      const dx = h.trig.x - px,
+        dz = h.trig.z - pz;
+      let rel = Math.atan2(-dx, -dz) - yaw;
+      while (rel > Math.PI) rel -= Math.PI * 2;
+      while (rel < -Math.PI) rel += Math.PI * 2;
+      return {
+        house: h.def,
+        dist: Math.hypot(dx, dz),
+        rel: rel,
+        x: h.trig.x,
+        z: h.trig.z,
+      };
+    }
+    return null;
+  }
+
+  // ---------------- 新手指引光柱：标出下一栋要去的训练屋 ----------------
+  const GOAL_BEAM_H = 26,
+    GOAL_BEAM_Y0 = 6.5, // 屋脊约 6.2 米，光柱从屋脊上方升起
+    GOAL_ARROW_Y = 8.1; // 箭头就悬在屋脊正上方，第三视角平视时也能看到
+  // 光柱上方那个上下浮动的箭头（按屋子颜色各画一张）
+  const goalArrowTex = {};
+  function goalArrowTexture(color) {
+    if (goalArrowTex[color]) return goalArrowTex[color];
+    const cv = document.createElement("canvas");
+    cv.width = 128;
+    cv.height = 128;
+    const c = cv.getContext("2d");
+    const path = () => {
+      c.beginPath();
+      c.moveTo(48, 12);
+      c.lineTo(80, 12);
+      c.lineTo(80, 58);
+      c.lineTo(112, 58);
+      c.lineTo(64, 116);
+      c.lineTo(16, 58);
+      c.lineTo(48, 58);
+      c.closePath();
+    };
+    c.lineJoin = "round";
+    path();
+    c.lineWidth = 14;
+    c.strokeStyle = "#2a1d2e";
+    c.stroke();
+    path();
+    c.fillStyle = color;
+    c.fill();
+    c.fillStyle = "rgba(255,255,255,.5)";
+    c.fillRect(54, 20, 9, 32);
+    const t = new THREE.CanvasTexture(cv);
+    t.encoding = THREE.sRGBEncoding;
+    t.magFilter = THREE.LinearFilter;
+    t.minFilter = THREE.LinearFilter;
+    goalArrowTex[color] = t;
+    return t;
+  }
+  function buildGoalBeam() {
+    const cv = document.createElement("canvas");
+    cv.width = 4;
+    cv.height = 128;
+    const c = cv.getContext("2d");
+    const gr = c.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, "rgba(255,255,255,0)");
+    gr.addColorStop(0.5, "rgba(255,255,255,.4)");
+    gr.addColorStop(1, "rgba(255,255,255,1)");
+    c.fillStyle = gr;
+    c.fillRect(0, 0, 4, 128);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.encoding = THREE.sRGBEncoding;
+    const g = new THREE.Group();
+    g.userData.dynamic = true;
+    g.visible = false;
+    const add = (rt, rb, opacity) => {
+      const m = new THREE.Mesh(
+        new THREE.CylinderGeometry(rt, rb, GOAL_BEAM_H, 24, 1, true),
+        new THREE.MeshBasicMaterial({
+          map: tex,
+          color: 0xffffff,
+          transparent: true,
+          opacity: opacity,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          fog: false,
+        }),
+      );
+      m.position.y = GOAL_BEAM_Y0 + GOAL_BEAM_H / 2;
+      m.userData.baseOpacity = opacity;
+      g.add(m);
+      return m;
+    };
+    add(1.0, 1.7, 0.62); // 外层：用目标屋的颜色
+    add(0.34, 0.6, 0.9); // 内芯：白色
+    const arrow = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: goalArrowTexture("#ffffff"),
+        transparent: true,
+        depthTest: true,
+        fog: false,
+      }),
+    );
+    arrow.scale.set(2.6, 2.6, 1);
+    arrow.position.y = GOAL_ARROW_Y;
+    arrow.renderOrder = 2; // 画在光柱之后，别被光柱盖住
+    g.add(arrow);
+    scene.add(g);
+    goalBeam = g;
+  }
+  function updateGoalBeam(dt) {
+    if (!goalBeam) return;
+    const goal = goalInfo();
+    if (!goal) {
+      goalBeam.visible = false;
+      goalBeamKey = "";
+      return;
+    }
+    goalBeamT += dt;
+    goalBeam.visible = true;
+    const arrow = goalBeam.children[2];
+    if (goalBeamKey !== goal.house.key) {
+      // 目标换了（刚通关一栋）：光柱挪到下一栋，并换成它的颜色
+      goalBeamKey = goal.house.key;
+      goalBeam.position.set(goal.house.x, 0, goal.house.z);
+      goalBeam.children[0].material.color.set(goal.house.color);
+      arrow.material.map = goalArrowTexture(goal.house.color);
+      arrow.material.needsUpdate = true;
+    }
+    const k = 0.8 + 0.2 * Math.sin(goalBeamT * 2.6);
+    goalBeam.children.forEach((m) => {
+      if (m.isMesh) m.material.opacity = m.userData.baseOpacity * k;
+    });
+    arrow.position.y = GOAL_ARROW_Y + 0.35 * Math.sin(goalBeamT * 3.2);
+  }
+
   function updateExplore(dt) {
     if (ride) {
       updateRide(dt);
@@ -8755,6 +8898,25 @@
       ctx.fillText(String(d.id), 0, -0.4 * s);
       ctx.restore();
     });
+    // 新手指引：下一栋要去的训练屋外面套一圈会呼吸的光环
+    const goal = goalInfo();
+    if (goal) {
+      const pulse = (performance.now() % 1400) / 1400;
+      const gx = mx(goal.house.x),
+        gz = mz(goal.house.z),
+        gr = 5.4 * s + pulse * 3.4;
+      ctx.lineWidth = 3.4;
+      ctx.strokeStyle =
+        "rgba(27,23,48," + (0.75 * (1 - pulse)).toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(gx, gz, gr, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "rgba(255,255,255," + (1 - pulse).toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(gx, gz, gr, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     // 小猫
     if (pet && petOn) {
       ctx.fillStyle = "#ffb347";
@@ -8828,6 +8990,9 @@
     },
     get nearest() {
       return nearestInfo;
+    },
+    get goal() {
+      return goalInfo();
     },
     get player() {
       return { x: px, z: pz, yaw, pitch };
@@ -9056,6 +9221,7 @@
     updateTitle(dt) {
       if (!inited) return;
       tTitle += dt;
+      if (goalBeam) goalBeam.visible = false;
       updateAmbient(dt);
       updateCamera(dt);
     },
@@ -9065,6 +9231,7 @@
       tickSeason(dt);
       updateAmbient(dt);
       updateExplore(dt);
+      updateGoalBeam(dt);
       updateCamera(dt);
     },
     render() {
@@ -9125,6 +9292,28 @@
       clearBlock() {
         blockedId = null;
         triggerCooldown = 0;
+      },
+      goal() {
+        const g = goalInfo();
+        return g
+          ? {
+              key: g.house.key,
+              id: g.house.id,
+              dist: +g.dist.toFixed(2),
+              rel: +g.rel.toFixed(3),
+              beam: !!(goalBeam && goalBeam.visible),
+              beamKey: goalBeamKey,
+              beamPos: goalBeam
+                ? [
+                    +goalBeam.position.x.toFixed(2),
+                    +goalBeam.position.z.toFixed(2),
+                  ]
+                : null,
+              beamColor: goalBeam
+                ? "#" + goalBeam.children[0].material.color.getHexString()
+                : "",
+            }
+          : null;
       },
       canStand(x, z, rad) {
         return canStand(x, z, rad);

@@ -782,6 +782,21 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), ms || 1800);
   }
+  // 进镇时的第一句指引：告诉新手先去哪一栋（按编号顺序第一栋还没通关的训练屋）
+  const GOAL_TIP = {
+    parkour: "下一站：01 闪避训练屋（地图左下 · 蓝屋顶），跟着光柱走",
+    mole: "下一站：02 反应训练屋（地图正左 · 橙屋顶），跟着光柱走",
+    shoot: "下一站：03 神射训练屋（地图左上 · 青绿屋顶），跟着光柱走",
+    spot: "下一站：04 细节训练屋（地图右上 · 紫屋顶），跟着光柱走",
+    memory: "下一站：05 记忆训练屋（地图正右 · 粉屋顶），跟着光柱走",
+  };
+  function showGoalToast(ms) {
+    const goal = Town.goal;
+    const t = goal && GOAL_TIP[goal.house.key];
+    if (!t) return false;
+    showToast(t, ms || 6000);
+    return true;
+  }
   function blinkFade() {
     const f = $("fade");
     f.classList.add("show");
@@ -3419,6 +3434,7 @@
     updateTownTogglesUi();
     showFreeHint(9000);
     if (!tutorialSeen) startTutorial(true);
+    else showGoalToast();
   }
 
   function enterTownFromHouse(house) {
@@ -4100,6 +4116,21 @@
     const distEl = $("town-hint-dist"),
       arrow = $("town-hint-arrow");
     const allDone = completed.size >= TH.houses.length;
+    // 英文模式下文本节点会被翻译成英文，所以拿「语言 + 中文原文」当缓存键：
+    // 两者都没变就不重复写入；切换语言后重新写入中文，交给翻译器换成对应语言
+    const lang = TH.i18n ? TH.i18n.getLang() : "zh";
+    const setSrc = (el, t) => {
+      const k = lang + "|" + t;
+      if (el && el.dataset.src !== k) {
+        el.dataset.src = k;
+        el.textContent = t;
+      }
+    };
+    const arrowChar = (rel) =>
+      ["↑", "↖", "←", "↙", "↓", "↘", "→", "↗"][
+        (Math.round(rel / (Math.PI / 4)) + 8) % 8
+      ];
+    const goal = Town.goal;
     if (near && near.dist < 14) {
       const h = near.house,
         done = completed.has(h.key);
@@ -4107,38 +4138,43 @@
         if (box.dataset.state !== "near") box.dataset.state = "near";
         box.style.setProperty("--hc", h.color);
       }
-      if (badge) {
-        const b = "0" + h.id;
-        if (badge.textContent !== b) badge.textContent = b;
-      }
-      if (titleEl) {
-        if (titleEl.textContent !== h.name) titleEl.textContent = h.name;
-      }
-      if (textEl) {
-        let t;
-        if (h.key === "casino") {
-          const lk = casinoLockInfo();
-          t = lk.ok
-            ? "夜场营业中 · 走到门口自动进入"
-            : lk.reason === "sky"
-              ? "白天不开放 · 用「天色」切到黄昏或夜晚再来"
-              : `还差 ${lk.total - lk.done} 栋训练屋通关才开放（${lk.done}/${lk.total}）`;
-        } else if (h.key === "shop") t = `${h.skill} · 走到门口自动进入`;
-        else if (h.key === "dealer") t = `${h.skill} · 走到门口进展厅看车`;
-        else
-          t = done
-            ? "已通过 · 走到门口可再次训练"
-            : `${h.skill} · 走到门口自动进入`;
-        if (textEl.textContent !== t) textEl.textContent = t;
-      }
-      if (distEl) {
-        const d = Math.max(1, Math.round(near.dist)) + " 米";
-        if (distEl.textContent !== d) distEl.textContent = d;
-      }
+      setSrc(badge, "0" + h.id);
+      setSrc(titleEl, h.name);
+      let t;
+      if (h.key === "casino") {
+        const lk = casinoLockInfo();
+        t = lk.ok
+          ? "夜场营业中 · 走到门口自动进入"
+          : lk.reason === "sky"
+            ? "白天不开放 · 用「天色」切到黄昏或夜晚再来"
+            : `还差 ${lk.total - lk.done} 栋训练屋通关才开放（${lk.done}/${lk.total}）`;
+      } else if (h.key === "shop") t = `${h.skill} · 走到门口自动进入`;
+      else if (h.key === "dealer") t = `${h.skill} · 走到门口进展厅看车`;
+      else
+        t = done
+          ? "已通过 · 走到门口可再次训练"
+          : `${h.skill} · 走到门口自动进入`;
+      setSrc(textEl, t);
+      setSrc(distEl, Math.max(1, Math.round(near.dist)) + " 米");
       if (arrow) {
         arrow.classList.remove("hidden");
-        const k = (Math.round(near.rel / (Math.PI / 4)) + 8) % 8;
-        const ch = ["↑", "↖", "←", "↙", "↓", "↘", "→", "↗"][k];
+        const ch = arrowChar(near.rel);
+        if (arrow.textContent !== ch) arrow.textContent = ch;
+      }
+    } else if (goal) {
+      // 离屋子还远：指向下一栋要去的训练屋（按编号顺序第一栋还没通关的）
+      const h = goal.house;
+      if (box) {
+        if (box.dataset.state !== "goal") box.dataset.state = "goal";
+        box.style.setProperty("--hc", h.color);
+      }
+      setSrc(badge, "0" + h.id);
+      setSrc(titleEl, h.name);
+      setSrc(textEl, `下一站 · ${h.skill} · 走到门口自动进入`);
+      setSrc(distEl, Math.max(1, Math.round(goal.dist)) + " 米");
+      if (arrow) {
+        arrow.classList.remove("hidden");
+        const ch = arrowChar(goal.rel);
         if (arrow.textContent !== ch) arrow.textContent = ch;
       }
     } else {
@@ -4146,22 +4182,15 @@
         if (box.dataset.state !== "far") box.dataset.state = "far";
         box.style.setProperty("--hc", "#ffc94a");
       }
-      if (badge) {
-        if (badge.textContent !== "探") badge.textContent = "探";
-      }
-      if (titleEl) {
-        const t = allDone ? "小镇巡游" : "小镇探索";
-        if (titleEl.textContent !== t) titleEl.textContent = t;
-      }
-      if (textEl) {
-        const t = allDone
+      setSrc(badge, "探");
+      setSrc(titleEl, allDone ? "小镇巡游" : "小镇探索");
+      setSrc(
+        textEl,
+        allDone
           ? "五栋训练屋全部通过！去摩天轮、过山车、镜湖逛逛，或去娱乐场玩两把"
-          : "沿着石板路，找一栋亮着灯的屋子开始训练";
-        if (textEl.textContent !== t) textEl.textContent = t;
-      }
-      if (distEl) {
-        if (distEl.textContent !== "—") distEl.textContent = "—";
-      }
+          : "沿着石板路，找一栋亮着灯的屋子开始训练",
+      );
+      setSrc(distEl, "—");
       if (arrow) arrow.classList.add("hidden");
     }
     // 交互点提示按钮（乘坐 / 坐下 / 开门 / 跳喷泉 / 钓鱼 / 摘菜 / 卖货；乘坐中可随时提前下来）
@@ -5845,7 +5874,8 @@
     else Sfx.ok();
     if (mode === "town") {
       showFreeHint(9000);
-      if (!skipped) showToast("导览看完了，开始探索小镇吧！", 2200);
+      if (!skipped && !showGoalToast())
+        showToast("导览看完了，开始探索小镇吧！", 2200);
     }
   }
   function drawTourMap(ctx, W, H, slide, animT, geo) {
