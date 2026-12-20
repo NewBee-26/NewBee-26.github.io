@@ -610,8 +610,10 @@ window.TH_I18N_EN = {
     "A mint-green bike with a geared drivetrain—light and effortless to ride.",
   "明黄内搭配牛仔背带裤，两排金扣子超有元气。":
     "Bright yellow top with denim overalls and two rows of gold buttons — bursting with energy.",
-  "正在弯腰拔⟦EXPR⟧… 拔起后会飞进背包":
-    "Bending down to pull ⟦EXPR⟧… once pulled, it flies right into your bag",
+  "正在弯腰拔玉米… 拔起后会飞进背包":
+    "Bending down to pull corn… once pulled, it flies right into your bag",
+  "正在弯腰拔白菜… 拔起后会飞进背包":
+    "Bending down to pull cabbage… once pulled, it flies right into your bag",
   "湖面结冰了，冬天不能钓鱼，等春天来了再来吧":
     "The lake is frozen — no fishing in winter. Come back in spring!",
   "热气球升空！和「⟦EXPR⟧」一起环游小镇":
@@ -897,7 +899,8 @@ window.TH_I18N_EN = {
     "Registration complete · Now create your thief look",
   "看完啦！点右边按钮关闭导览。":
     "All done! Click the button on the right to close the tour.",
-  "瞄准⟦EXPR⟧：弯腰拔菜…": "Aiming at ⟦EXPR⟧: bending down to pull…",
+  "瞄准玉米：弯腰拔菜…": "Aiming at corn: bending down to pull…",
+  "瞄准白菜：弯腰拔菜…": "Aiming at cabbage: bending down to pull…",
   "秋天来了：树叶变黄，落叶飘落": "Autumn is here: leaves turn gold and fall",
   "第 1 / 2 关 · 入门": "Stage 1 / 2 · Basics",
   "第 10 镜 · 潜行三件套": "Clip 10 · The Stealth Trio",
