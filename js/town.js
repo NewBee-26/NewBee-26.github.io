@@ -176,7 +176,7 @@
   // 第三视角 / 乘坐 / 交互点
   let playerRig = null,
     playerAvatar = null,
-    viewMode = "fp",
+    viewMode = "tp",
     playerMoving = false,
     tpDist = 5.6;
   let ride = null,

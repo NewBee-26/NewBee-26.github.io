@@ -56,8 +56,8 @@
   function normBoardTab(t) {
     return t === "fashion" ? "fashion" : "asset";
   }
-  let viewMode = "fp",
-    balloonChoices = [];
+  let viewMode = "tp",
+    balloonChoices = []; // 默认第三视角；老存档里手动选过第一视角的仍按存档来
   // 镜湖偷钓 / 私人田地 / 小商摊 相关状态
   let net = false,
     rod = 0,
@@ -266,7 +266,8 @@
       if (d && d.petOn === false) petOn = false;
       if (d && SKY_ORDER.indexOf(d.skyMode) >= 0) skyMode = d.skyMode;
       if (d && d.musicOn === false) musicOn = false;
-      if (d && d.viewMode === "tp") viewMode = "tp";
+      if (d && (d.viewMode === "tp" || d.viewMode === "fp"))
+        viewMode = d.viewMode;
       if (d && d.net === true) net = true;
       if (d && Number.isFinite(d.rod))
         rod = Math.max(0, Math.min(3, Math.floor(d.rod)));
@@ -1435,7 +1436,7 @@
             <div class="g-key"><div class="gk-label"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span class="gk-or">或</span><kbd>方向键</kbd></div><b>走动</b><small>在小镇里自由探索，想去哪就去哪。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>晃动鼠标</kbd><span class="gk-or">或</span><kbd>触控板双指</kbd></div><b>环视</b><small>不用点击，晃动鼠标或双指同时滑动就能环视。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>单击画面</kbd></div><b>定格视角</b><small>单击一下定格视角，再单击一下恢复环视。</small></div>
-            <div class="g-key"><div class="gk-label"><kbd>V</kbd></div><b>切换视角</b><small>第一视角和第三视角随时切换，第三视角能看到自己和小猫「阿偷」。</small></div>
+            <div class="g-key"><div class="gk-label"><kbd>V</kbd></div><b>切换视角</b><small>默认第三视角，能看到自己和小猫「阿偷」；按 V 随时切到第一视角。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>Shift</kbd></div><b>跑步</b><small>按住 Shift 就能跑步，速度比走路快一大截（约 9.6 米/秒）；右上角「跑步」按钮也能随时开关。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>F</kbd></div><b>乘坐与互动</b><small>金色光环处按 F：乘热气球、摩天轮、旋转木马、过山车（第三视角追尾镜头，能看到自己坐在车里），也能坐下休息、跳喷泉、开栅栏门、钓鱼、摘菜、卖货。乘坐途中随时按 F 或 ESC 下来，乘坐时不会打断音乐。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>R</kbd><span class="gk-or">或</span><kbd>座驾按钮</kbd></div><b>上车 / 下车</b><small>在 4S 店买了车辆后，按 R 或点右上角「座驾」按钮上车，骑上后按走路速度的 1.1 / 1.2 倍前进，撞到东西就开不动；再按一次 R 下车。骑车 / 开车时不能摘菜。</small></div>
@@ -1452,7 +1453,7 @@
         <div class="guide-tip"><span class="gt-ico">${TH.iconImg("mask", null, 18)}</span><div><b>潜行收集 → 变现 → 升级</b>镜湖禁区不归小偷之家管，栅栏门可以自己打开，湖边立着「禁止钓鱼」牌子，但照样能坐下偷钓——只是巡警每 3 分钟才来一轮、每次在湖边只待约 10 秒（走来 3 秒、停留 4 秒、走回 3 秒），头顶亮感叹号时赶紧按 F 起身撤离，被抓会罚 50 金币并没收本次渔获；冬天湖面结冰时不能钓鱼。<br><b>解锁链：</b>车站跑酷通关 → 普通渔网；拿到渔网后在反应训练屋 25 秒内敲中 20 只地鼠 → 普通鱼竿（9 秒一条）；衣橱「装备升级」可花 90 金币换中级鱼竿（5 秒）、150 金币换高级鱼竿（3 秒）。通关 03 神射训练屋 → 免费领基础小偷黑袋（装 5 个玉米或白菜），在广场的「私人田地」偷菜——按 F 后小偷会弯腰把作物拔起来，作物飞进背上的小偷黑袋里并显示在左上角背包卡片上；田主每 10 秒出门巡查，被抓会被扣 100 金币并没收本次作物；黑袋可花 60 金币升 7 格、90 金币升 10 格。<br><b>小商摊：</b>鱼和作物带到广场小商摊出售，但只有金币达到 150 才允许交易；金币花到 150 以下要先重新攒够门槛才能继续卖。</div></div>
       </div>
       <div class="guide-actions">
-        <span class="g-note">看完就可以登记名字，开始第一视角探索啦。</span>
+        <span class="g-note">看完就可以登记名字，开始第三视角探索啦。</span>
         <button class="btn btn-ghost" data-act="guide-title" type="button">返回标题</button>
         <button class="btn btn-primary btn-lg" data-act="guide-ok" type="button">我记住了，去登记名字</button>
       </div>`;

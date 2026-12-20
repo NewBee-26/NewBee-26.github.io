@@ -291,8 +291,8 @@ window.TH_I18N_EN = {
     "Pick a look you like. From now on, the one running and being chased in every training session is “you”.",
   "深紫连帽潮牌卫衣，胸前是荧光绿涂鸦字母，背后还印着一大块涂鸦。":
     "A deep purple hooded streetwear sweatshirt with neon green graffiti lettering on the chest and a big graffiti print on the back.",
-  "第一视角和第三视角随时切换，第三视角能看到自己和小猫「阿偷」。":
-    "Switch between first- and third-person view anytime; third-person shows you and your cat “Ah Tou”.",
+  "默认第三视角，能看到自己和小猫「阿偷」；按 V 随时切到第一视角。":
+    "Third-person view is the default, so you can see yourself and your cat “Ah Tou”; press V anytime to switch to first-person.",
   "粉色亮片舞台外套配金色麦克风耳麦，胸口和腰间都是亮闪闪的星星。":
     "A pink sequined stage jacket with a gold headset mic—sparkling stars across the chest and waist.",
   "绿色小青蛙连帽雨衣，帽顶鼓着两只大眼睛，配黄色雨靴和奶黄肚皮。":
@@ -369,8 +369,8 @@ window.TH_I18N_EN = {
     "A brown vest with a red bandana and a wide-brimmed cowboy hat, plus a golden sheriff's star on the chest.",
   "田主正在巡查！被看到会引来警察、罚款 100 并没收作物":
     "The field owner is patrolling! If they spot you, they'll call the cops, fine you 100 coins and confiscate your crops",
-  "确认后就会以这位小偷的身份进入小镇，以第一视角开始探索。":
-    "Once you confirm, you'll enter town as this thief and start exploring in first-person view.",
+  "确认后就会以这位小偷的身份进入小镇，以第三视角开始探索。":
+    "Once you confirm, you'll enter town as this thief and start exploring in third-person view.",
   "第 ⟦EXPR⟧ / ⟦EXPR⟧ 关 · ⟦EXPR⟧": "Round ⟦EXPR⟧ / ⟦EXPR⟧ · ⟦EXPR⟧",
   "这个名字会显示在实时排行榜和毕业证书上，方便同学认出你。":
     "This name will appear on the live leaderboard and your graduation certificate so classmates can recognize you.",
@@ -640,8 +640,8 @@ window.TH_I18N_EN = {
     "No coins earned this round. Wallet balance: ⟦EXPR⟧",
   "深紫底色配青色发光灯带，充满未来赛博感。":
     "Deep purple with glowing cyan light strips — pure futuristic cyber vibe.",
-  "看完就可以登记名字，开始第一视角探索啦。":
-    "Once you're done, register your name and start exploring in first person.",
+  "看完就可以登记名字，开始第三视角探索啦。":
+    "Once you're done, register your name and start exploring in third person.",
   "花 300 金币买下并直接设为当前座驾。":
     "Buy it for 300 coins and set it as your current ride.",
   "车库里还没有车，去「全部」页签挑一台吧！":
