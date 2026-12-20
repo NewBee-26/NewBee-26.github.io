@@ -588,6 +588,16 @@ window.TH_I18N_EN = {
     "9 shots, 9 hits · Every balloon must go down in one shot",
   "不用点击，晃动鼠标或双指同时滑动就能环视。":
     "No clicking needed—move the mouse or swipe with two fingers to look around.",
+  "鼠标移到画面左右边缘会自动持续转向，按住 Q / E 也能左右转。":
+    "Move the mouse to the left or right edge of the screen and the view keeps turning; holding Q / E turns it too.",
+  "转动视角的快慢。鼠标移到画面左右边缘会自动持续转向，也可以按住 Q / E 转视角。":
+    "How fast the view turns. Move the mouse to the left or right edge of the screen and the view keeps turning; you can also hold Q / E to turn.",
+  "鼠标灵敏度 · Mouse Sensitivity": "Mouse Sensitivity",
+  鼠标灵敏度: "Mouse sensitivity",
+  键盘转视角: "Turn with the keyboard",
+  "转视角 ·": "Turn view ·",
+  慢: "Slow",
+  快: "Fast",
   "你的手速比地鼠探头还快，诱饵鼠也骗不了你。":
     "Your hands are faster than the moles can pop up, and the decoys can't fool you.",
   "双排扣长款风衣，领子立起来，气质像大侦探。":

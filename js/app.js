@@ -48,6 +48,15 @@
     viewFrozen = false;
   let padVelX = 0,
     padVelY = 0;
+  // 鼠标灵敏度倍率（设置里可调）；快速甩动时超出单次上限的位移先存着，下一次事件 / 下一帧补上
+  let lookSens = 1,
+    lookCarryX = 0,
+    lookCarryY = 0;
+  // 鼠标停在画面左右边缘时持续转向：鼠标不锁定，指针会被屏幕边卡住，靠这个才能转满一圈
+  let edgeLook = { x: -1, on: false, t: 0, grace: 0 };
+  // Q / E 键盘转视角
+  let turnKeys = { KeyQ: false, KeyE: false },
+    turnVel = 0;
   let petOn = true,
     skyMode = "day",
     musicOn = true,
@@ -139,6 +148,19 @@
     PAD_FRICTION = 10,
     PAD_DIRECT = 0.42,
     PAD_INERTIA = 0.58;
+  // 鼠标环视：Town.look / Shoot.look 的参数单位是"像素"，内部乘 0.0023 换成弧度
+  const LOOK_RAD_PER_PX = 0.0023,
+    LOOK_STEP_MAX = 70, // 单次事件最多用掉的位移（防浏览器偶发的巨大跳变）
+    LOOK_CARRY_MAX = 140, // 甩得太快时最多存多少位移，超出的丢弃
+    MOUSE_GAIN_TOWN = 1.5,
+    MOUSE_GAIN_TOWN_PITCH = 1.3,
+    MOUSE_GAIN_SHOOT = 1.25,
+    SENS_MIN = 0.4,
+    SENS_MAX = 2.5,
+    EDGE_TURN_SPEED = 2.4, // 指针贴在画面最边缘时的转速（弧度 / 秒）
+    EDGE_TURN_DWELL = 0.12, // 指针在边缘带内停留多久才开始转
+    EDGE_TURN_GRACE = 0.6, // 指针滑出窗口后还能继续转多久
+    KEY_TURN_SPEED = 2.2; // Q / E 的转速（弧度 / 秒）
   const SKY_ORDER = ["day", "dusk", "night"];
   const SKY_LABELS = { day: "白天", dusk: "黄昏", night: "夜晚" };
   // 小镇景点配乐分区：走进这些范围会切到对应风格的播放列表
@@ -263,6 +285,7 @@
       )
         lookMode = d.lookMode;
       if (d && d.padDetected === true) padDetected = true;
+      if (d && Number.isFinite(d.lookSens)) lookSens = normLookSens(d.lookSens);
       if (d && d.petOn === false) petOn = false;
       if (d && SKY_ORDER.indexOf(d.skyMode) >= 0) skyMode = d.skyMode;
       if (d && d.musicOn === false) musicOn = false;
@@ -354,6 +377,7 @@
           playerName: playerName,
           lookMode: lookMode,
           padDetected: padDetected,
+          lookSens: lookSens,
           petOn: petOn,
           skyMode: skyMode,
           musicOn: musicOn,
@@ -887,6 +911,113 @@
     if (Math.abs(padVelX) < 1) padVelX = 0;
     if (Math.abs(padVelY) < 1) padVelY = 0;
     applyPadLook(ax / PAD_FRICTION, ay / PAD_FRICTION);
+  }
+
+  // ---------------- 鼠标环视：灵敏度 / 不丢位移 / 边缘持续转向 / Q E 键盘转向 ----------------
+  function normLookSens(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 1;
+    return Math.round(TH.clamp(n, SENS_MIN, SENS_MAX) * 10) / 10;
+  }
+  function setLookSens(v) {
+    lookSens = normLookSens(v);
+    saveGame();
+    const lab = $("settings-sens-val");
+    if (lab) lab.textContent = lookSens.toFixed(1) + "×";
+    return lookSens;
+  }
+  function lookBlocked() {
+    return (
+      paused ||
+      modalOpen ||
+      (mode !== "town" && mode !== "shoot") ||
+      (mode === "town" && viewFrozen)
+    );
+  }
+  // 按鼠标位移（像素）转视角，乘上灵敏度倍率
+  function applyMouseLook(dx, dy) {
+    if (mode === "town")
+      Town.look(
+        dx * MOUSE_GAIN_TOWN * lookSens,
+        dy * MOUSE_GAIN_TOWN_PITCH * lookSens,
+      );
+    else if (mode === "shoot")
+      Shoot.look(
+        dx * MOUSE_GAIN_SHOOT * lookSens,
+        dy * MOUSE_GAIN_SHOOT * lookSens,
+      );
+  }
+  // 按弧度转视角（键盘 / 边缘转向用，不受灵敏度倍率之外的增益影响）
+  function applyTurn(rad) {
+    const px = rad / LOOK_RAD_PER_PX;
+    if (mode === "town") Town.look(px, 0);
+    else if (mode === "shoot") Shoot.look(px, 0);
+  }
+  // 一次 mousemove：单次最多用掉 LOOK_STEP_MAX 的位移（防浏览器偶发的巨大跳变），
+  // 甩得太快时超出的部分存进 lookCarry，下一次事件或下一帧补上，不再直接丢掉
+  function feedMouseLook(mx, my) {
+    lookCarryX = TH.clamp(lookCarryX + mx, -LOOK_CARRY_MAX, LOOK_CARRY_MAX);
+    lookCarryY = TH.clamp(lookCarryY + my, -LOOK_CARRY_MAX, LOOK_CARRY_MAX);
+    const dx = TH.clamp(lookCarryX, -LOOK_STEP_MAX, LOOK_STEP_MAX),
+      dy = TH.clamp(lookCarryY, -LOOK_STEP_MAX, LOOK_STEP_MAX);
+    lookCarryX -= dx;
+    lookCarryY -= dy;
+    applyMouseLook(dx, dy);
+  }
+  function stepLook(dt) {
+    if (lookBlocked() || isPadLike()) {
+      lookCarryX = 0;
+      lookCarryY = 0;
+      edgeLook.t = 0;
+      turnVel = 0;
+      return;
+    }
+    // 1) 上一次事件没消化完的位移
+    if (lookCarryX || lookCarryY) {
+      const dx = TH.clamp(lookCarryX, -LOOK_STEP_MAX, LOOK_STEP_MAX),
+        dy = TH.clamp(lookCarryY, -LOOK_STEP_MAX, LOOK_STEP_MAX);
+      lookCarryX -= dx;
+      lookCarryY -= dy;
+      applyMouseLook(dx, dy);
+    }
+    // 2) Q / E 键盘转向：起步和松手有一点缓动
+    const dir = (turnKeys.KeyE ? 1 : 0) - (turnKeys.KeyQ ? 1 : 0);
+    turnVel = TH.damp(turnVel, dir * KEY_TURN_SPEED, 16, dt);
+    if (Math.abs(turnVel) > 0.002) applyTurn(turnVel * dt);
+    else turnVel = 0;
+    // 3) 指针停在画面左右边缘：越靠外转得越快；滑出窗口后只再转 EDGE_TURN_GRACE 秒
+    const e = edgeLook;
+    if (e.left) {
+      e.grace -= dt;
+      if (e.grace <= 0) {
+        e.on = false;
+        e.left = false;
+      }
+    }
+    if (!e.on) {
+      e.t = 0;
+      return;
+    }
+    const w = window.innerWidth,
+      zone = TH.clamp(w * 0.045, 32, 64);
+    const dl = e.x,
+      dr = w - 1 - e.x;
+    let d = 0,
+      depth = 0;
+    if (dl < zone) {
+      d = -1;
+      depth = 1 - dl / zone;
+    } else if (dr < zone) {
+      d = 1;
+      depth = 1 - dr / zone;
+    }
+    if (!d) {
+      e.t = 0;
+      return;
+    }
+    e.t += dt;
+    if (e.t < EDGE_TURN_DWELL) return;
+    applyTurn(d * EDGE_TURN_SPEED * depth * depth * lookSens * dt);
   }
   function hydrateThumbs(root) {
     if (
@@ -1435,6 +1566,7 @@
           <div class="guide-keys">
             <div class="g-key"><div class="gk-label"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span class="gk-or">或</span><kbd>方向键</kbd></div><b>走动</b><small>在小镇里自由探索，想去哪就去哪。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>晃动鼠标</kbd><span class="gk-or">或</span><kbd>触控板双指</kbd></div><b>环视</b><small>不用点击，晃动鼠标或双指同时滑动就能环视。</small></div>
+            <div class="g-key"><div class="gk-label"><kbd>Q</kbd><kbd>E</kbd></div><b>键盘转视角</b><small>鼠标移到画面左右边缘会自动持续转向，按住 Q / E 也能左右转。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>单击画面</kbd></div><b>定格视角</b><small>单击一下定格视角，再单击一下恢复环视。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>V</kbd></div><b>切换视角</b><small>默认第三视角，能看到自己和小猫「阿偷」；按 V 随时切到第一视角。</small></div>
             <div class="g-key"><div class="gk-label"><kbd>Shift</kbd></div><b>跑步</b><small>按住 Shift 就能跑步，速度比走路快一大截（约 9.6 米/秒）；右上角「跑步」按钮也能随时开关。</small></div>
@@ -1483,6 +1615,16 @@
           <button class="seg-btn ${cur === "en" ? "active" : ""}" data-act="set-lang" data-lang="en" type="button">English</button>
         </div>
         <p class="settings-hint"><span>当前语言：</span><b data-no-i18n>${cur === "en" ? "English" : "中文"}</b><span> · 英文模式下界面文字、操作提示、训练玩法和 3D 招牌都会显示为英文。</span></p>
+      </div>
+      <div class="settings-sec">
+        <div class="settings-sec-title">鼠标灵敏度 · Mouse Sensitivity</div>
+        <div class="sens-row">
+          <span class="sens-end">慢</span>
+          <input id="settings-sens" class="sens-range" type="range" min="${SENS_MIN}" max="${SENS_MAX}" step="0.1" value="${lookSens}" aria-label="${cur === "en" ? "Mouse sensitivity" : "鼠标灵敏度"}">
+          <span class="sens-end">快</span>
+          <b id="settings-sens-val" class="sens-val" data-no-i18n>${lookSens.toFixed(1)}×</b>
+        </div>
+        <p class="settings-hint">转动视角的快慢。鼠标移到画面左右边缘会自动持续转向，也可以按住 Q / E 转视角。</p>
       </div>
       <div class="modal-actions center">
         <button class="btn btn-primary btn-lg" data-act="close-settings" type="button">关闭</button>
@@ -4430,7 +4572,7 @@
         ? "<b>拖动画面</b> 环视小镇 · 接上键盘用 <b>WASD</b> 走动 · <b>V</b> 切视角 · 光环处按 <b>F</b> 乘坐 / 互动"
         : padLike
           ? "<b>双指滑动触控板</b> 环视小镇（单指移动不转视角）· <b>单击画面</b> 定格视角 · <b>V</b> 切视角 · 光环处按 <b>F</b> 乘坐 / 互动"
-          : "<b>晃动鼠标</b> 环视小镇 · <b>单击画面</b> 定格视角 · <b>V</b> 切视角 · 光环处按 <b>F</b> 乘坐 / 互动";
+          : "<b>晃动鼠标</b> 环视小镇 · <b>Q / E</b> 转视角 · <b>单击画面</b> 定格视角 · <b>V</b> 切视角 · 光环处按 <b>F</b> 乘坐 / 互动";
       if (b.dataset.html !== html) {
         b.dataset.html = html;
         b.innerHTML = html;
@@ -4823,12 +4965,23 @@
       if (!b || b.disabled) return;
       modalAction(b.dataset.act, b.dataset);
     });
+    // 设置里的鼠标灵敏度滑块：拖动即生效并写进存档
+    $("modal-layer").addEventListener("input", (e) => {
+      if (e.target && e.target.id === "settings-sens")
+        setLookSens(e.target.value);
+    });
 
     window.addEventListener("pointerdown", unlockAudio, { passive: true });
     window.addEventListener("keydown", unlockAudio, { passive: true });
 
     // 自由环视：鼠标不点击，只要晃动就能转动视角
     document.addEventListener("mousemove", (e) => {
+      // 记下指针位置：直接落在 3D 画面上、且停在左右边缘带内时持续转向（停在按钮 / 卡片上不转）
+      if (e.pointerType !== "touch") {
+        edgeLook.on = e.target === canvas;
+        edgeLook.left = false;
+        edgeLook.x = e.clientX;
+      }
       if (paused || modalOpen) return;
       if (mode !== "town" && mode !== "shoot") return;
       if (e.pointerType === "touch") return;
@@ -4840,12 +4993,18 @@
       const mx = e.movementX || 0,
         my = e.movementY || 0;
       if (!mx && !my) return;
-      const dx = TH.clamp(mx, -70, 70),
-        dy = TH.clamp(my, -70, 70);
-      if (mode === "town") Town.look(dx * 1.5, dy * 1.3);
-      else if (mode === "shoot") Shoot.look(dx * 1.25, dy * 1.25);
+      feedMouseLook(mx, my);
       if (Math.abs(mx) + Math.abs(my) > 2 && freeHintUntil) hideFreeHint();
     });
+    // 指针滑出窗口：窗口模式下很容易在边缘被挤出去，再给一点宽限时间后停止边缘转向
+    const leaveEdge = () => {
+      if (edgeLook.on && !edgeLook.left) {
+        edgeLook.left = true;
+        edgeLook.grace = EDGE_TURN_GRACE;
+      }
+    };
+    document.documentElement.addEventListener("mouseleave", leaveEdge);
+    window.addEventListener("blur", leaveEdge);
 
     // 触控板：两指滑动产生 wheel 事件；方向跟手（与滚动方向相反），主轴去抖避免斜着滑时乱转
     window.addEventListener(
@@ -5046,6 +5205,10 @@
           toggleViewMode();
           return;
         }
+        if (code === "KeyQ" || code === "KeyE") {
+          turnKeys[code] = true; // 按住 Q / E 左右转视角
+          return;
+        }
         if (code === "KeyR" && !e.repeat) {
           toggleVehicleAction();
           return;
@@ -5084,6 +5247,10 @@
       } else if (mode === "mole") {
         if (Mole.handleKey(code)) e.preventDefault();
       } else if (mode === "shoot") {
+        if (code === "KeyQ" || code === "KeyE") {
+          turnKeys[code] = true; // 按住 Q / E 左右转视角
+          return;
+        }
         if (code === "Space") {
           e.preventDefault();
           Shoot.shoot(0, 0);
@@ -5091,9 +5258,12 @@
       }
     });
     window.addEventListener("keyup", (e) => {
+      if (e.code === "KeyQ" || e.code === "KeyE") turnKeys[e.code] = false;
       if (window.TH && TH.Town) TH.Town.setKey(e.code, false);
     });
     window.addEventListener("blur", () => {
+      turnKeys.KeyQ = false;
+      turnKeys.KeyE = false;
       if (window.TH && TH.Town) TH.Town.clearKeys();
     });
     document.addEventListener("visibilitychange", () => {
@@ -5981,6 +6151,7 @@
       case "town":
         if (!blocked) {
           stepPadLook(dt);
+          stepLook(dt);
           Town.update(dt);
         }
         if (window.TH && TH.World) TH.World.update(dt);
@@ -6001,6 +6172,7 @@
       case "shoot":
         if (!blocked) {
           stepPadLook(dt);
+          stepLook(dt);
           Shoot.update(dt);
         }
         Shoot.render();
@@ -6894,6 +7066,27 @@
           banner: lb ? lb.textContent : "",
           bannerHidden: lb ? lb.classList.contains("hidden") : null,
           freezeHidden: fb ? fb.classList.contains("hidden") : null,
+        };
+      },
+      setLookSens(v) {
+        return setLookSens(v);
+      },
+      lookSensState() {
+        const lab = $("settings-sens-val"),
+          rng = $("settings-sens");
+        return {
+          lookSens,
+          carryX: lookCarryX,
+          carryY: lookCarryY,
+          edge: {
+            x: edgeLook.x,
+            on: edgeLook.on,
+            left: !!edgeLook.left,
+            t: edgeLook.t,
+          },
+          turnVel,
+          label: lab ? lab.textContent : "",
+          slider: rng ? Number(rng.value) : null,
         };
       },
       thumbsState() {

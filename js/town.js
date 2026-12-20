@@ -7894,6 +7894,28 @@
     return viewMode;
   }
 
+  // 第三视角镜头的俯仰参数：镜头高度 = 地面 + off - pitch * pk，并限制在 [lo, hi]
+  function tpCamShape() {
+    if (sitState) return { off: 2.0, pk: 4.4, lo: 0.95, hi: 6.5 };
+    if (perch) return { off: 2.3, pk: 4.6, lo: 0.85, hi: 8.5 };
+    if (mounted) {
+      const vd = TH.getVehicle(vehState.id);
+      return vd && vd.type === "bike"
+        ? { off: 3.0, pk: 7.4, lo: 0.85, hi: 8.5 }
+        : { off: 3.9, pk: 7.4, lo: 0.85, hi: 8.5 };
+    }
+    return { off: 2.75, pk: 5.2, lo: 0.85, hi: 8.5 };
+  }
+  // 第三视角下 pitch 超过 (off - lo) / pk 后镜头高度就被钳在最低，继续往上推鼠标画面不变；
+  // 所以把第三视角的 pitch 上限收在这里，保证上下每一段鼠标行程都有反应（第一视角仍是 ±0.92）
+  function tpPitchMax() {
+    const s = tpCamShape();
+    return (s.off - s.lo) / s.pk;
+  }
+  function clampPitch() {
+    pitch = TH.clamp(pitch, -0.92, viewMode === "tp" ? tpPitchMax() : 0.92);
+  }
+
   function updateCamera(dt) {
     if (!camera) return;
     if (mode === "title") {
@@ -7943,18 +7965,11 @@
       const dist = Math.min(tpDist, want); // 拉近取大、拉远取小：两段阻尼都只会更近，不会穿进墙里
       const camX = cx + Math.sin(yaw) * dist,
         camZ = cz + Math.cos(yaw) * dist;
-      const off = sitState
-        ? 2.0
-        : perch
-          ? 2.3
-          : mounted
-            ? vtype === "bike"
-              ? 3.0
-              : 3.9
-            : 2.75;
-      const pk = sitState ? 4.4 : perch ? 4.6 : mounted ? 7.4 : 5.2;
-      const lo = sitState ? 0.95 : 0.85,
-        hi = sitState ? 6.5 : 8.5;
+      const shape = tpCamShape();
+      const off = shape.off,
+        pk = shape.pk,
+        lo = shape.lo,
+        hi = shape.hi;
       const lookBase = mounted ? (vtype === "bike" ? 1.15 : 1.0) : 1.5;
       const cyBase = TH.clamp(
         camGround + off - pitch * pk,
@@ -9034,7 +9049,8 @@
     look(dx, dy) {
       if (ride) return;
       yaw -= dx * 0.0023;
-      pitch = TH.clamp(pitch - dy * 0.0023, -0.92, 0.92);
+      pitch -= dy * 0.0023;
+      clampPitch();
       if (camera) camera.rotation.set(pitch, yaw, 0, "YXZ");
     },
     updateTitle(dt) {

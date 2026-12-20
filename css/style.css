@@ -1448,6 +1448,16 @@ html[lang="en"] .logo .logo-en{display:flex;}
 .modal .settings-lang .seg-btn{background:#efe2c6;color:#1b1730;border-color:#1b1730;box-shadow:0 3px 0 #b9a37c;}
 .modal .settings-lang .seg-btn.active{background:linear-gradient(180deg,#ffe07a,#ffb32e);color:#1b1730;box-shadow:0 3px 0 #a86a1a;}
 .settings-hint{font-size:12px;font-weight:700;color:#7a6a4a;margin:6px 0 0;line-height:1.5;}
+/* 鼠标灵敏度滑块 */
+.sens-row{display:flex;align-items:center;gap:10px;}
+.sens-end{font-size:13px;font-weight:800;color:#5a4d70;flex:none;}
+.sens-val{flex:none;min-width:44px;text-align:right;font-size:15px;font-weight:900;color:#1b1730;}
+.sens-range{flex:1;min-width:0;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
+.sens-range::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:#e3cfa6;border:2px solid #1b1730;}
+.sens-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:linear-gradient(180deg,#ffe07a,#ffb32e);border:3px solid #1b1730;box-shadow:0 2px 0 #a86a1a;}
+.sens-range::-moz-range-track{height:6px;border-radius:999px;background:#e3cfa6;border:2px solid #1b1730;}
+.sens-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#ffe07a,#ffb32e);border:3px solid #1b1730;box-shadow:0 2px 0 #a86a1a;}
+.sens-range:focus-visible{outline:3px solid #7a5a1a;outline-offset:3px;border-radius:999px;}
 
 /* 英文界面下学员登记面板文字更长：紧凑排版 + 面板内部可滚动 */
 html[lang="en"] .intro-panel{padding:15px 20px;gap:0;}
