@@ -2606,6 +2606,9 @@
       if (rb.textContent !== t) rb.textContent = t;
       rb.classList.toggle("on", !!Town.running);
     }
+    // 准星只在第一视角显示：第三视角下它正好压在角色背上，没有意义
+    const ch = $("town-crosshair");
+    if (ch) ch.classList.toggle("hidden", viewMode === "tp");
   }
   function setViewMode(m) {
     viewMode = m === "tp" ? "tp" : "fp";
