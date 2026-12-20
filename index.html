@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>小偷之家 · 3D 像素小偷训练小镇</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231b1730'/%3E%3Crect x='2' y='5' width='12' height='4' fill='%23ffc94a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="boot">
+
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+<canvas id="season-fx" aria-hidden="true"></canvas>
+<div id="coaster-fx" class="coaster-fx" aria-hidden="true"></div>
+
+<!-- ============ 标题页 ============ -->
+<section id="title-screen" class="screen pass hidden">
+  <div class="title-left">
+    <div class="title-kicker">THIEF'S HOUSE <span>·</span> 小偷训练小镇</div>
+    <h1 class="logo" aria-label="小偷之家">
+      <span>小</span><span>偷</span><span>之</span><span>家</span>
+      <span class="logo-en" data-no-i18n>THIEF'S HOUSE</span>
+    </h1>
+    <div class="title-sub">— 今晚，轮到你入学 —</div>
+    <p class="title-story">五栋训练屋、衣橱、娱乐场、4S 店和环镇景点都在一座像素小镇里——边玩边赚金币，练成最厉害的小偷。</p>
+    <div class="title-actions">
+      <button id="btn-start" class="btn btn-primary btn-xl" type="button">开始 · 入学须知与登记</button>
+      <div class="title-mini">
+        <button id="btn-board-title" class="btn btn-ghost" type="button">实时排行榜</button>
+        <button id="btn-tour-title" class="btn btn-ghost" type="button">新手导览</button>
+        <button id="btn-music-title" class="btn btn-ghost on" type="button">音乐：开</button>
+        <button id="btn-settings-title" class="btn btn-ghost" type="button">设置</button>
+      </div>
+      <div id="title-save" class="title-save"></div>
+    </div>
+  </div>
+  <div class="title-bottom">WASD / 方向键 移动 · Shift 跑步 · R 上下车 · 晃动鼠标或触控板双指环视 · 单击定格视角 · V 切换视角 · 金色光环处按 F 乘坐或互动</div>
+</section>
+
+<!-- ============ 学员登记 ============ -->
+<section id="intro-screen" class="screen pass hidden">
+  <div class="intro-left">
+    <div class="preview-tag"><span class="dot"></span> 学员登记 · 新学员入学</div>
+    <h2>登记你的名字，<br>马上开始训练</h2>
+    <p>五栋亮着灯的训练屋各教一门手艺，通过全部五项训练就能拿到毕业徽章。每次训练都会按表现奖罚金币，赚到的金币、买的车和升级的装备都会计入小镇资产排行榜。</p>
+    <p>第一次走进小镇会强制播放一段完整的新手导览，快速告诉你每个地方干什么、在地图哪个位置；播放中随时可以暂停，认真看完当前这一镜。</p>
+    <p>还可以随时点开《入学须知》，大字版一步步教你怎么走、怎么看、每栋屋子怎么玩。</p>
+    <div class="intro-tip">小提示：完成登记后，下一步是打造你的小偷容貌，然后看新手导览视频</div>
+  </div>
+  <div class="intro-panel">
+    <div class="step-chip">学员登记</div>
+    <h3>欢迎入学，小偷学员</h3>
+    <p class="intro-sub">登记真实姓名，排行榜和毕业证书上都会用这个名字。</p>
+    <div class="reg-steps">
+      <div class="reg-step"><span class="rs-idx">1</span><div><b>看懂小镇指南</b><small>怎么走、怎么看、五栋训练屋怎么玩</small></div></div>
+      <div class="reg-step"><span class="rs-idx">2</span><div><b>登记真实姓名</b><small>填好后自动进入实时资产排行榜</small></div></div>
+      <div class="reg-step"><span class="rs-idx">3</span><div><b>打造容貌，看导览进镇</b><small>换好衣服先完整看完新手导览（可暂停），再开始探索</small></div></div>
+    </div>
+    <div class="name-field">
+      <label for="inp-name">学员登记 · 请填写你的真实姓名 <span>* 必填，1–12 个字</span></label>
+      <div class="name-row">
+        <input id="inp-name" class="name-input" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="例如：林小满 / 李同学">
+      </div>
+      <div class="name-hit" id="name-hint">这个名字会显示在实时排行榜和毕业证书上，方便同学认出你。</div>
+    </div>
+    <div class="intro-actions">
+      <button id="btn-intro-tour" class="btn btn-ghost" type="button">看新手导览视频</button>
+      <button id="btn-intro-guide" class="btn btn-ghost" type="button">再看一遍《入学须知》</button>
+      <button id="btn-intro-back" class="btn btn-ghost" type="button">返回标题</button>
+      <button id="btn-intro-ok" class="btn btn-primary btn-lg" type="button">登记完成 · 去打造小偷容貌</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 选择容貌 ============ -->
+<section id="create-screen" class="screen pass hidden">
+  <div class="create-left">
+    <div class="preview-tag"><span class="dot"></span> 造型预览 · 新学员档案</div>
+    <div class="preview-name" id="create-summary">男孩 · 墨黑刺猬头 · 夜行黑</div>
+    <div class="preview-fashion" id="create-fashion">当前服装：夜行黑 · 时尚值 5</div>
+    <div class="preview-note">确认后就会以这位小偷的身份进入小镇，以第一视角开始探索。</div>
+  </div>
+  <div class="create-panel">
+    <div class="create-head">
+      <div class="step-chip">新学员档案</div>
+      <h2>打造你的小偷容貌</h2>
+      <p>挑一个你喜欢的样子。以后所有训练里，奔跑、被追的都会是“你”。</p>
+    </div>
+    <div class="create-scroll">
+    <div class="opt-group">
+      <label>性别</label>
+      <div class="seg" id="opt-gender"></div>
+    </div>
+    <div class="opt-group">
+      <label>发型</label>
+      <div class="opt-row" id="opt-hair"></div>
+    </div>
+    <div class="opt-group">
+      <label>发色 <small class="opt-note">任何发型都能换色</small></label>
+      <div class="opt-row" id="opt-haircolor"></div>
+    </div>
+    <div class="opt-group">
+      <label>肤色</label>
+      <div class="opt-row" id="opt-skin"></div>
+    </div>
+    <div class="opt-group">
+      <label>服装 <small class="opt-note">更多好看的卫衣、套装，去小镇「小偷衣橱」用金币兑换</small></label>
+      <div class="opt-row" id="opt-outfit"></div>
+    </div>
+    <div class="opt-group opt-inline">
+      <label>眼罩</label>
+      <div class="seg" id="opt-mask"></div>
+    </div>
+    </div>
+    <div class="create-actions">
+      <button id="btn-random" class="btn btn-ghost" type="button">随机换装</button>
+      <button id="btn-create-back" class="btn btn-ghost" type="button">返回</button>
+      <button id="btn-create-ok" class="btn btn-primary btn-lg" type="button">就长这样，出发！</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 小偷衣橱（商店） ============ -->
+<section id="shop-screen" class="screen pass hidden">
+  <div class="shop-left">
+    <div class="preview-tag"><span class="dot dot-shop"></span> 试衣间 · 3D 实时预览</div>
+    <div class="preview-name" id="shop-trial-name">夜行黑</div>
+    <div class="preview-fashion" id="shop-trial-meta">入门单品 · 时尚值 5</div>
+    <div class="preview-note" id="shop-trial-desc">最经典的小偷入门装。</div>
+  </div>
+  <div class="shop-panel">
+    <div class="shop-head">
+      <div class="step-chip chip-shop">小偷衣橱</div>
+      <h2>用金币换新装</h2>
+      <p>闪避训练赚来的金币都存进钱包啦。挑中喜欢的就点一下，左边的小偷会立刻换上给你看。</p>
+      <div class="shop-wallet">
+        <div class="wallet-chip"><span class="wc-icon" id="shop-coin-icon"></span><b id="shop-coins">0</b><small>金币</small></div>
+        <div class="wallet-chip fashion"><span class="wc-icon" id="shop-fashion-icon"></span><b id="shop-fashion">0</b><small>时尚值</small></div>
+      </div>
+    </div>
+    <div class="seg shop-tabs" id="shop-tabs">
+      <button class="seg-btn active" type="button" data-tab="all">全部</button>
+      <button class="seg-btn" type="button" data-tab="set">套装</button>
+      <button class="seg-btn" type="button" data-tab="single">单品</button>
+      <button class="seg-btn" type="button" data-tab="owned">已拥有</button>
+      <button class="seg-btn" type="button" data-tab="gear">装备升级</button>
+    </div>
+    <div id="shop-grid" class="shop-grid"></div>
+    <div class="shop-buybar">
+      <div class="sb-info" id="shop-sel-info">
+        <b id="shop-sel-name">夜行黑</b>
+        <small id="shop-sel-desc">时尚值 5</small>
+      </div>
+      <button id="btn-shop-buy" class="btn btn-primary" type="button">穿上这件</button>
+    </div>
+    <div class="shop-actions">
+      <button id="btn-shop-revert" class="btn btn-ghost" type="button">恢复已穿搭配</button>
+      <button id="btn-shop-exit" class="btn btn-ghost" type="button">穿好了，回小镇</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 极速汽车 4S 店 ============ -->
+<section id="dealer-screen" class="screen pass hidden">
+  <div class="shop-left dealer-left">
+    <div class="preview-tag"><span class="dot dot-dealer"></span> 展厅 · 3D 实时试驾</div>
+    <div class="preview-name" id="dealer-trial-name">小黄鸭单车</div>
+    <div class="preview-fashion" id="dealer-trial-meta">自行车 · 速度是走路的 ×1.1</div>
+    <div class="preview-note" id="dealer-trial-desc">轻便的单速小单车，车头还挂着一只小黄鸭铃铛。</div>
+  </div>
+  <div class="shop-panel dealer-panel">
+    <div class="shop-head">
+      <div class="step-chip chip-dealer">极速汽车 4S 店</div>
+      <h2>挑一台你的座驾</h2>
+      <p>自行车轻巧、汽车舒适、超跑拉风——车速都按「走路速度」算：自行车 1.1 倍，汽车和跑车 1.2 倍，撞到障碍物会停下。买车时可以顺便挑一款车身皮肤（单独收费，买下后所有车都能换着用）；回到小镇按 R 或点右上角「座驾」按钮上下车。</p>
+      <div class="shop-wallet">
+        <div class="wallet-chip"><span class="wc-icon" id="dealer-coin-icon"></span><b id="dealer-coins">0</b><small>金币</small></div>
+        <div class="wallet-chip speed"><span class="wc-icon" id="dealer-speed-icon"></span><b id="dealer-speed">步行</b><small>当前车速</small></div>
+      </div>
+    </div>
+    <div class="seg shop-tabs" id="dealer-tabs">
+      <button class="seg-btn active" type="button" data-dtab="all">全部</button>
+      <button class="seg-btn" type="button" data-dtab="bike">自行车</button>
+      <button class="seg-btn" type="button" data-dtab="car">汽车</button>
+      <button class="seg-btn" type="button" data-dtab="super">跑车</button>
+      <button class="seg-btn" type="button" data-dtab="garage">我的车库</button>
+    </div>
+    <div id="dealer-grid" class="shop-grid dealer-grid"></div>
+    <div class="dealer-skins-wrap">
+      <div class="dealer-skins-head"><b>车身皮肤 · 单独收费</b><small id="dealer-skin-note">挑一款涂装，左边展车会立刻换上给你看</small></div>
+      <div class="dealer-skin-row" id="dealer-skins"></div>
+    </div>
+    <div class="shop-buybar">
+      <div class="sb-info" id="dealer-sel-info">
+        <b id="dealer-sel-name">小黄鸭单车 · 原厂漆 · 走路速度 ×1.1</b>
+        <small id="dealer-sel-desc">花 300 金币买下并直接设为当前座驾。</small>
+      </div>
+      <button id="btn-dealer-buy" class="btn btn-primary" type="button">购买并设座驾</button>
+    </div>
+    <div class="shop-actions">
+      <button id="btn-dealer-ride" class="btn btn-ghost" type="button" disabled>先买一辆车吧</button>
+      <button id="btn-dealer-exit" class="btn btn-ghost" type="button">逛好了，回小镇</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 小镇 HUD ============ -->
+<div id="town-hud" class="hud hidden">
+  <div class="town-tl">
+    <div class="brand-chip">
+      <span class="brand-mark">偷</span>
+      <div><b>小偷之家</b><small>自由探索 · 第一 / 第三视角</small></div>
+    </div>
+    <div class="quest-card" id="town-quest">
+      <div class="qc-head">
+        <span class="qc-title">训练任务</span>
+        <span class="qc-count" id="quest-count">0 / 5</span>
+      </div>
+      <div class="quest-track" id="town-stamps"></div>
+      <div class="qc-sub" id="town-quest-sub">通过全部五栋训练屋即可毕业</div>
+    </div>
+    <div class="wallet-row">
+      <div class="wallet-chip"><span class="wc-icon" id="town-coin-icon"></span><b id="town-coins">0</b><small>金币</small></div>
+      <div class="wallet-chip fashion"><span class="wc-icon" id="town-fashion-icon"></span><b id="town-fashion">0</b><small>时尚值</small></div>
+    </div>
+    <div id="town-bag" class="bag-card hidden">
+      <span class="bag-ico" id="town-bag-ico"></span>
+      <div class="bag-main">
+        <b id="town-bag-title">基础小偷黑袋 · 0 / 5</b>
+        <span id="town-bag-items">空袋子 · 去私人田地按 F 摘玉米和白菜</span>
+        <div class="bag-pips" id="town-bag-pips"></div>
+      </div>
+    </div>
+    <div id="town-activity" class="ta-card hidden" data-kind="fish">
+      <div class="ta-head"><b id="ta-title">活动</b><span id="ta-sub"></span></div>
+      <div class="ta-bar"><div class="ta-fill" id="ta-fill"></div></div>
+    </div>
+  </div>
+  <div class="town-tr">
+    <div class="minimap-wrap"><canvas id="minimap" width="160" height="160"></canvas></div>
+    <div class="town-tr-btns">
+      <button id="town-sky-btn" class="btn btn-mini" type="button">天色：白天</button>
+      <button id="town-music-btn" class="btn btn-mini on" type="button">音乐：开</button>
+      <button id="town-pet-btn" class="btn btn-mini on" type="button">小猫：跟随</button>
+      <button id="town-view-btn" class="btn btn-mini" type="button">视角：第一</button>
+      <button id="town-vehicle-btn" class="btn btn-mini" type="button">座驾：步行 · R 上车</button>
+      <button id="town-run-btn" class="btn btn-mini" type="button">跑步：关</button>
+      <button id="town-look-btn" class="btn btn-mini" type="button">视角：自动识别</button>
+      <button id="town-board-btn" class="btn btn-mini" type="button">排行榜</button>
+      <button id="town-online-btn" class="btn btn-mini online-chip" type="button" data-act="open-online">在线 0 人</button>
+      <button id="town-settings-btn" class="btn btn-mini" type="button">设置</button>
+      <button id="town-pause-btn" class="btn btn-mini" type="button">暂停 ESC</button>
+    </div>
+  </div>
+  <div class="crosshair" id="town-crosshair"></div>
+  <div id="lake-alert" class="lake-alert hidden" data-kind="cop">
+    <span class="la-bangs" aria-hidden="true"><i>!</i><i>!</i><i>!</i></span>
+    <div class="la-txt"><b id="lake-alert-title">巡警靠近！</b><span id="lake-alert-text">赶紧离开镜湖禁区</span></div>
+  </div>
+  <div class="town-bottom">
+    <div id="town-hint" class="town-hint" data-state="far">
+      <span id="town-hint-badge" class="qb-badge">探</span>
+      <div class="qb-main">
+        <b id="town-hint-title">小镇探索</b>
+        <span id="town-hint-text">沿着石板路，找一栋亮着灯的屋子开始训练</span>
+      </div>
+      <div class="qb-side">
+        <span id="town-hint-dist" class="qb-dist">—</span>
+        <span id="town-hint-arrow" class="hint-arrow hidden">↑</span>
+      </div>
+    </div>
+    <div id="town-action-wrap" class="town-action-wrap">
+      <button id="town-action-btn" class="btn btn-primary town-action-btn hidden" type="button">F · 乘坐</button>
+    </div>
+    <div class="key-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 移动 <i>·</i> <kbd>Shift</kbd> 跑步 <i>·</i> <kbd>R</kbd> 上下车 <i>·</i> <kbd>鼠标</kbd> 晃动 / <kbd>触控板</kbd> 双指滑动 环视 <i>·</i> <kbd>单击</kbd> 定格视角 <i>·</i> <kbd>V</kbd> 切视角 <i>·</i> <kbd>F</kbd> 乘坐 / 互动 <i>·</i> <kbd>ESC</kbd> 暂停 / 从游乐设施下来</div>
+  </div>
+  <div id="lock-banner" class="lock-banner"><b>晃动鼠标</b> 环视小镇 · <b>单击画面</b> 定格视角 · <b>Shift</b> 跑步 · <b>R</b> 上下车 · <b>V</b> 切视角 · 光环处按 <b>F</b> 乘坐</div>
+  <div id="freeze-banner" class="lock-banner freeze-banner hidden"><b>视角已定格</b> · 可继续走动 · 再单击画面恢复环视</div>
+</div>
+
+<!-- ============ ① 跑酷 HUD ============ -->
+<div id="parkour-hud" class="hud hidden">
+  <div class="hud-tl">
+    <div class="house-tag c-parkour"><span class="num">01</span><div><b>闪避训练屋</b><small>甩掉身后的警察，冲向安全屋</small></div></div>
+  </div>
+  <div class="pk-progress">
+    <div class="pk-top"><span id="pk-dist">0 m</span><span id="pk-theme">车站月台</span><span id="pk-speed">45 km/h</span><span>终点 480 m</span></div>
+    <div class="bar"><div class="bar-fill" id="pk-bar-fill"></div><div class="bar-runner" id="pk-runner"></div></div>
+    <div class="pk-shield">容错机会 <span class="pip" id="pk-pip-1"></span><span class="pip" id="pk-pip-2"></span><span class="pk-coins"><span class="wc-icon" id="pk-coin-icon"></span>本场金币 <b id="pk-coins">0</b></span><small id="pk-shield-note">撞两次就会被抓走</small></div>
+  </div>
+  <div class="hud-tr"><button id="pk-pause-btn" class="btn btn-mini" type="button">暂停 ESC</button></div>
+  <div id="pk-banner" class="pk-banner hidden"></div>
+  <div id="pk-flash" class="flash-red"></div>
+  <div class="hud-bottom key-guide"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 换道 <i>·</i> <kbd>W</kbd> / <kbd>↑</kbd> / <kbd>空格</kbd> 跳跃 <i>·</i> <kbd>S</kbd> / <kbd>↓</kbd> 滑铲</div>
+</div>
+
+<!-- ============ ② 地鼠 HUD ============ -->
+<div id="mole-hud" class="hud hidden">
+  <div class="hud-tl">
+    <div class="house-tag c-mole"><span class="num">02</span><div><b>反应训练屋</b><small id="mole-goal">25 秒内敲中 12 只地鼠</small></div></div>
+  </div>
+  <div class="mole-panel">
+    <div class="mole-stat"><small>剩余时间</small><b id="mole-time-text">25.0s</b></div>
+    <div class="mole-timebar"><div id="mole-time-fill"></div></div>
+    <div class="mole-stat"><small>已敲中</small><b><span id="mole-score">0</span> / <span id="mole-target">12</span></b></div>
+  </div>
+  <div class="hud-tr"><button id="mole-pause-btn" class="btn btn-mini" type="button">暂停 ESC</button></div>
+  <div id="mole-flash" class="flash-red"></div>
+  <div id="mole-pops" class="float-layer"></div>
+  <div class="hud-bottom key-guide"><kbd>鼠标</kbd> 点击地鼠 <i>·</i> <kbd>1</kbd>-<kbd>9</kbd> 九宫格快捷键 <i>·</i> 戴警帽的是诱饵鼠，敲到扣 2 秒！</div>
+</div>
+
+<!-- ============ ③ 射击 HUD ============ -->
+<div id="shoot-hud" class="hud hidden">
+  <div class="hud-tl">
+    <div class="house-tag c-shoot"><span class="num">03</span><div><b>神射训练屋</b><small>9 发子弹 · 打爆房间里的 9 个气球</small></div></div>
+  </div>
+  <div class="shoot-panel">
+    <div class="shoot-line"><small>气球</small><span id="shoot-balloons" class="shoot-count">0 / 9</span><span id="shoot-dots" class="dots"></span></div>
+    <div class="shoot-line"><small>子弹</small><span id="shoot-shots" class="shoot-count">9 / 9</span><span id="shoot-shot-dots" class="dots bullet-dots"></span></div>
+  </div>
+  <div class="shoot-timer"><div class="shoot-timer-fill" id="shoot-time-fill"></div><span id="shoot-time-text">45.0s</span></div>
+  <div class="hud-tr"><button id="shoot-pause-btn" class="btn btn-mini" type="button">暂停 ESC</button></div>
+  <div id="shoot-crosshair" class="crosshair shoot-cross"><span></span></div>
+  <div id="shoot-lock-banner" class="lock-banner"><b>晃动鼠标</b> 瞄准 · <b>左键 / 空格</b> 开枪 · 打空一发立即失败！</div>
+  <div class="hud-bottom key-guide"><kbd>鼠标</kbd> 晃动 / <kbd>触控板</kbd> 双指滑动 环视瞄准（不用点击锁定） <i>·</i> <kbd>左键</kbd> / <kbd>空格</kbd> 开枪 <i>·</i> <kbd>ESC</kbd> 暂停 <i>·</i> 打空一发立即失败！</div>
+</div>
+
+<!-- ============ ④ 找不同 ============ -->
+<section id="spot-screen" class="screen opaque hidden">
+  <div class="game-top">
+    <div class="house-tag c-spot"><span class="num">04</span><div><b>细节训练屋</b><small>两幅画里藏着 9 处不同，全部找出来才能过关</small></div></div>
+    <button id="spot-pause-btn" class="btn btn-mini" type="button">暂停 ESC</button>
+  </div>
+  <div class="spot-hud">
+    <div class="spot-meta">
+      <span class="level-pill" id="spot-level">第 1 / 3 关 · 午后集市</span>
+      <span class="count-pill" id="spot-count">已找到 0 / 9</span>
+      <span class="dots" id="spot-dots"></span>
+    </div>
+    <div class="spot-timer"><div class="spot-time-fill" id="spot-time-fill"></div><span id="spot-time-text">90.0s</span></div>
+  </div>
+  <div class="spot-wrap">
+    <div class="spot-card"><div class="spot-tag">画 A</div><canvas id="spot-left" width="360" height="220"></canvas></div>
+    <div class="spot-vs">找<br>不<br>同</div>
+    <div class="spot-card"><div class="spot-tag">画 B</div><canvas id="spot-right" width="360" height="220"></canvas></div>
+  </div>
+  <div class="spot-bottom"><div id="spot-hint" class="spot-hint">仔细看：点击任意一幅画里不一样的地方。点错会扣 3 秒！</div></div>
+  <div id="spot-flash" class="flash-red"></div>
+</section>
+
+<!-- ============ ⑤ 记忆翻牌 ============ -->
+<section id="memory-screen" class="screen opaque hidden">
+  <div class="game-top">
+    <div class="house-tag c-memory"><span class="num">05</span><div><b>记忆训练屋</b><small>两关过关 · 第 3 关 12 对加赛赢了额外奖 50 金币</small></div></div>
+    <button id="mem-pause-btn" class="btn btn-mini" type="button">暂停 ESC</button>
+  </div>
+  <div class="mem-hud">
+    <span class="level-pill" id="mem-level">第 1 / 2 关 · 入门</span>
+    <span class="count-pill" id="mem-pairs">已配对 0 / 6</span>
+    <span class="count-pill" id="mem-moves">步数 0</span>
+    <span class="count-pill" id="mem-time">用时 00:00</span>
+  </div>
+  <div class="mem-stage"><div id="mem-grid" class="mem-grid"></div></div>
+  <div class="mem-bottom" id="mem-hint">每次翻两张：图案相同就配对成功，不同会自动盖回去。配完 6 对、8 对两关就算过关；第 3 关 12 对是加赛，过了额外奖励 50 金币！</div>
+</section>
+
+<!-- ============ ⑦ 好运娱乐场 ============ -->
+<section id="casino-screen" class="screen casino-screen hidden">
+  <div class="casino-deco" aria-hidden="true"><div class="cd-glow"></div><div class="cd-lights"></div><div class="cd-carpet"></div></div>
+  <div class="casino-head">
+    <div class="casino-marquee" aria-hidden="true">
+      <div class="cm-track">
+        <span>★ 好运娱乐场 ★ LUCKY CASINO ★ 老虎机 30 金币一次 ★ 骰宝 猜大 猜小 押点数 ★ 德州扑克 单挑 AI ★ 小赌怡情 开心第一 ★</span>
+        <span>★ 好运娱乐场 ★ LUCKY CASINO ★ 老虎机 30 金币一次 ★ 骰宝 猜大 猜小 押点数 ★ 德州扑克 单挑 AI ★ 小赌怡情 开心第一 ★</span>
+      </div>
+    </div>
+    <div class="casino-top">
+      <div class="house-tag c-casino"><span class="num">07</span><div><b>好运娱乐场</b><small>幸运之夜 · 老虎机 / 骰宝 / 德州扑克 · 五屋全通 + 黄昏 / 夜晚营业</small></div></div>
+      <div class="casino-top-right">
+        <div class="wallet-chip"><span class="wc-icon" id="casino-coin-icon"></span><b id="casino-coins">0</b><small>金币</small></div>
+        <div class="wallet-chip fashion"><span class="wc-icon" id="casino-chip-icon"></span><b id="casino-stack">0</b><small>牌桌筹码</small></div>
+        <button id="btn-casino-exit" class="btn btn-ghost btn-mini" type="button">离开娱乐场 ESC</button>
+      </div>
+    </div>
+    <div class="casino-tabs seg" id="casino-tabs">
+      <button class="seg-btn active" type="button" data-casino-tab="slots"><span class="ct-ico">777</span>老虎机 · 30 一次</button>
+      <button class="seg-btn" type="button" data-casino-tab="sicbo"><span class="ct-ico">⚄</span>骰宝 · 猜大小 / 押点数</button>
+      <button class="seg-btn" type="button" data-casino-tab="poker"><span class="ct-ico">♠</span>德州扑克 · 单挑 AI</button>
+    </div>
+  </div>
+  <div class="casino-body" id="casino-body">
+    <div class="casino-panel" id="casino-panel-slots"></div>
+    <div class="casino-panel hidden" id="casino-panel-sicbo"></div>
+    <div class="casino-panel hidden" id="casino-panel-poker"></div>
+    <div class="casino-foot" aria-hidden="true"><span>♦</span> 好运娱乐场 · 小赌怡情 · 理性游戏 <span>♦</span></div>
+  </div>
+</section>
+
+<!-- ============ 弹窗 / 提示 ============ -->
+<div id="modal-layer" class="modal-layer hidden">
+  <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast" class="toast"></div>
+<div id="fade" class="fade"></div>
+<div id="fatal" class="fatal hidden">
+  <div class="fatal-box">
+    <h2>3D 画面启动失败</h2>
+    <p>你的浏览器似乎没有开启 WebGL。请换用最新版 Chrome / Edge / Safari，或开启硬件加速后刷新页面。</p>
+  </div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/i18n-en.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/bgm.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/town.js"></script>
+<script src="js/parkour.js"></script>
+<script src="js/mole.js"></script>
+<script src="js/shoot.js"></script>
+<script src="js/spot.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/world.js"></script>
+<script src="js/casino.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

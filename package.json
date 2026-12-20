@@ -1,0 +1,15 @@
+{
+  "name": "thief-house",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小偷之家 · 3D 小镇游戏，带实时在线玩家与实时排行榜（零依赖 Node 服务器）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "public": "bash start-public.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

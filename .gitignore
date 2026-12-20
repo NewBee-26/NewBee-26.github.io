@@ -1,0 +1,27 @@
+# ---- 联机/后端相关，不进仓库 ----
+server.js
+Dockerfile
+start-public.sh
+bin/
+functions/
+db/
+data/
+
+# ---- 重复构建产物 ----
+dist/
+dist-lite/
+
+# ---- 内部文档（交接纪律，不进仓库）----
+GITHUB_HANDOFF.md
+DEPLOY_PLAN.md
+
+# ---- 工具与系统 ----
+.claude/
+.playwright-mcp/
+__MACOSX/
+.DS_Store
+Thumbs.db
+node_modules/
+
+# ---- 空目录占位 ----
+assets/
