@@ -23,10 +23,10 @@ window.TH_I18N_EN = {
     "Hands from low to high: High Card &lt; One Pair &lt; Two Pair &lt; Three of a Kind &lt; Straight &lt; Flush &lt; Full House &lt; Four of a Kind &lt; Straight Flush (best 5 of your 2 + the 5 community cards)",
   "第一课：被警察盯上时，怎么跑掉？训练开始后，你会沿着小镇后巷全力奔跑，警察紧追在后。撞到障碍物一次，警察会一下子逼近；撞到第二次，就会被抓走！沿途还有金币可以捡，跑完自动存进钱包，去衣橱换新衣服。":
     "Lesson 1: How do you shake a cop? When training starts, sprint down the town's back alleys with a cop hot on your tail. Hit an obstacle once and the cop closes in fast; hit one a second time and you're caught! There are coins to grab along the way—they go straight into your wallet when you finish. Then hit the Wardrobe for a new look.",
-  "用金币换新衣服和整套套装，试穿喜欢再买，时尚值越高时尚排行榜越靠前。\\n\\n切到「装备升级」页签还能升级：中级鱼竿 90 / 高级鱼竿 150，中级黑袋 60 / 高级黑袋 90。":
-    "Spend coins on new clothes and full outfits—try them on first and buy what you like. Higher style puts you higher on the Style Leaderboard.\\n\\nSwitch to the “Gear Upgrade” tab to upgrade too: Intermediate Rod 90 / Advanced Rod 150, Intermediate Loot Bag 60 / Advanced Loot Bag 90.",
-  "。小镇整体扩建了一圈：广场外是训练屋环，再往外是外环大道和公园景区。五栋训练屋全部通过、集齐五枚徽章就能毕业！\\n\\n地图上每个数字就是对应的房子，跟着石板路走很快就能到。":
-    ". The town has been expanded: outside the plaza is the Training House ring, and beyond that the outer ring road and park attractions. Clear all five Training Houses and collect all five badges to graduate!\\n\\nEach number on the map marks its building—follow the cobblestone path and you'll get there in no time.",
+  "用金币换新衣服和整套套装，试穿喜欢再买，时尚值越高时尚排行榜越靠前。\n\n切到「装备升级」页签还能升级：中级鱼竿 90 / 高级鱼竿 150，中级黑袋 60 / 高级黑袋 90。":
+    "Spend coins on new clothes and full outfits—try them on first and buy what you like. Higher style puts you higher on the Style Leaderboard.\n\nSwitch to the “Gear Upgrade” tab to upgrade too: Intermediate Rod 90 / Advanced Rod 150, Intermediate Loot Bag 60 / Advanced Loot Bag 90.",
+  "。小镇整体扩建了一圈：广场外是训练屋环，再往外是外环大道和公园景区。五栋训练屋全部通过、集齐五枚徽章就能毕业！\n\n地图上每个数字就是对应的房子，跟着石板路走很快就能到。":
+    ". The town has been expanded: outside the plaza is the Training House ring, and beyond that the outer ring road and park attractions. Clear all five Training Houses and collect all five badges to graduate!\n\nEach number on the map marks its building—follow the cobblestone path and you'll get there in no time.",
   "在 4S 店买了车辆后，按 R 或点右上角「座驾」按钮上车，骑上后按走路速度的 1.1 / 1.2 倍前进，撞到东西就开不动；再按一次 R 下车。骑车 / 开车时不能摘菜。":
     "After buying a vehicle at the 4S dealership, press R or tap the “Ride” button in the top right to get in. You'll move at 1.1× / 1.2× walking speed and stall if you hit something; press R again to get out. You can't pick crops while riding or driving.",
   "最后一课：把看过的东西记在心里。翻开卡片，记住图案的位置，把成对的卡片全部配对吧。通过 6 对、8 对两关就算过关；第 3 关 12 对是加赛，通过了额外奖励 50 金币。":
@@ -53,8 +53,8 @@ window.TH_I18N_EN = {
     "Lesson 4: The truth is in the details. Each round shows two nearly identical pictures with 9 differences. Find all 9 to clear the round—3 rounds total, and if time runs out you start over.",
   "老虎机（每次 30 金币）、骰宝猜大小 / 押点数、和 AI 单挑德州扑克。要五栋训练屋全部通关后才开放，还要切到黄昏或夜晚才开门。":
     "Slots (30 coins a spin), sic bo big/small or number bets, and Texas Hold'em against AI. Opens only after you clear all five Training Houses, and you'll need to switch to dusk or night for the doors to open.",
-  "25 秒内敲中 12 只地鼠，别敲戴警帽的诱饵鼠。\\n\\n拿到渔网后，这里会开启「鱼竿挑战」：25 秒敲中 20 只地鼠，就能拿到":
-    "Hit 12 moles in 25 seconds, and don't whack the decoy moles wearing police caps.\\n\\nOnce you have the fishing net, the “Fishing Rod Challenge” opens here: hit 20 moles in 25 seconds to earn",
+  "25 秒内敲中 12 只地鼠，别敲戴警帽的诱饵鼠。\n\n拿到渔网后，这里会开启「鱼竿挑战」：25 秒敲中 20 只地鼠，就能拿到":
+    "Hit 12 moles in 25 seconds, and don't whack the decoy moles wearing police caps.\n\nOnce you have the fishing net, the “Fishing Rod Challenge” opens here: hit 20 moles in 25 seconds to earn",
   "用跑酷赚来的金币换新衣服！这里有许多好看的单品和整套套装，每件衣服都有时尚值，买下就能立刻穿上，时尚值越高在时尚排行榜上越靠前。":
     "Spend the coins you earn from parkour on new clothes! There are lots of great single pieces and full outfits, each with its own style value. Buy it and wear it right away—the higher your style, the higher you climb on the Style Leaderboard.",
   "“⟦EXPR⟧”完成，再通过下一关就算过关；过关后还有 12 对的加赛关“⟦EXPR⟧”，通过了额外奖励 ⟦EXPR⟧ 金币！":
@@ -89,12 +89,12 @@ window.TH_I18N_EN = {
     "(1000 / 2500 / 3000 / 5000 / 7500 / 9600 coins) and the 10000-coin",
   "共 ⟦EXPR⟧ 位学员参与排名 · 按金币数量从高到低实时排名 · 每次金币变动都会立刻同步给所有在线玩家":
     "⟦EXPR⟧ students ranked · live ranking by coins, highest first · every coin change syncs instantly to all online players",
-  "当前鱼竿：⟦EXPR⟧⟦EXPR⟧；当前黑袋：⟦EXPR⟧⟦EXPR⟧。点卡片花金币升级，中间档必须逐级升。":
-    "Current rod: ⟦EXPR⟧⟦EXPR⟧; current loot bag: ⟦EXPR⟧⟦EXPR⟧. Tap a card to upgrade with coins; the middle tier must be upgraded step by step.",
-  "（走来 3 秒、停留 4 秒、走回 3 秒），感叹号亮起赶紧起身，被抓罚 50 金币并没收本次渔获。\\n②":
-    "(3 s to walk over, 4 s to linger, 3 s to walk back). When the exclamation mark lights up, stand up quickly—getting caught costs 50 coins and confiscates your catch.\\n②",
-  "：按 F 摘玉米（20 金币）和白菜（15 金币），田主每 10 秒出门巡查，被抓扣 100 金币。\\n③":
-    ": Press F to pick corn (20 coins) and cabbages (15 coins). The field owner patrols every 10 s; getting caught costs 100 coins.\\n③",
+  "当前鱼竿：⟦EXPR⟧；当前黑袋：⟦EXPR⟧。点卡片花金币升级，中间档必须逐级升。":
+    "Current rod: ⟦EXPR⟧; current loot bag: ⟦EXPR⟧. Tap a card to upgrade with coins; the middle tier must be upgraded step by step.",
+  "（走来 3 秒、停留 4 秒、走回 3 秒），感叹号亮起赶紧起身，被抓罚 50 金币并没收本次渔获。\n②":
+    "(3 s to walk over, 4 s to linger, 3 s to walk back). When the exclamation mark lights up, stand up quickly—getting caught costs 50 coins and confiscates your catch.\n②",
+  "：按 F 摘玉米（20 金币）和白菜（15 金币），田主每 10 秒出门巡查，被抓扣 100 金币。\n③":
+    ": Press F to pick corn (20 coins) and cabbages (15 coins). The field owner patrols every 10 s; getting caught costs 100 coins.\n③",
   "这 ⟦EXPR⟧ 个作物安全了（袋里玉米 ⟦EXPR⟧ · 白菜 ⟦EXPR⟧），去广场小商摊卖个好价钱吧":
     "Safe now: ⟦EXPR⟧ from this trip (in the bag: corn ⟦EXPR⟧ · cabbage ⟦EXPR⟧) — sell them for a good price at the plaza market stall",
   "25 秒内敲中 12 只地鼠，别敲戴警帽的诱饵鼠；拿到渔网后可挑战 25 秒敲中 20 只的鱼竿挑战。":
@@ -121,10 +121,10 @@ window.TH_I18N_EN = {
     "Bought “⟦EXPR⟧” ⟦EXPR⟧! Set as your ride (walking speed ×⟦EXPR⟧). Press R in town to get in",
   "这就是你现在出街的座驾。回到小镇按 R 或点右上角「座驾」按钮就能上车，再按一次 R 下车。":
     "This is your ride for hitting the town. Back in town, press R or tap the “Ride” button in the top right to get in, and press R again to get out.",
-  "「晃动鼠标」或「触控板双指滑动」就能环视，不用点击；单击画面定格视角，再单击恢复。\\n\\n":
-    "“Move the mouse” or “two-finger swipe on the trackpad” to look around—no clicking needed; click the screen to lock the camera, click again to resume.\\n\\n",
-  "乘坐：摩天轮看全镇、旋转木马挑匹木马转圈、风车花田和樱花林拍照、星月钟楼下看时间。\\n\\n":
-    "Rides: take in the whole town on the Ferris wheel, pick a horse for a spin on the carousel, snap photos at the windmill flower field and cherry grove, check the time under the Star-Moon Clock Tower.\\n\\n",
+  "「晃动鼠标」或「触控板双指滑动」就能环视，不用点击；单击画面定格视角，再单击恢复。\n\n":
+    "“Move the mouse” or “two-finger swipe on the trackpad” to look around—no clicking needed; click the screen to lock the camera, click again to resume.\n\n",
+  "乘坐：摩天轮看全镇、旋转木马挑匹木马转圈、风车花田和樱花林拍照、星月钟楼下看时间。\n\n":
+    "Rides: take in the whole town on the Ferris wheel, pick a horse for a spin on the carousel, snap photos at the windmill flower field and cherry grove, check the time under the Star-Moon Clock Tower.\n\n",
   "三颗骰子 · 先选筹码面额，再点下注区域，可押多个区域；下注立即扣币，未开局前可清空退还":
     "Three dice · pick a chip value first, then tap a betting area—you can bet on several areas. Bets are deducted immediately; clear them before the roll starts for a full refund",
   "还没鱼竿：先在车站跑酷通关拿渔网，再在反应训练屋 25 秒内敲中 20 只地鼠拿普通鱼竿":
@@ -133,8 +133,8 @@ window.TH_I18N_EN = {
     "Total ⟦EXPR⟧ coins—you're ⟦EXPR⟧ coins short. Earn more at the Training Houses, the casino or the market stall!",
   "每关两幅几乎一样的画，找出 9 处不同；点错扣 3 秒，一共 3 关，时间用完要重来。":
     "Each round shows two nearly identical pictures—find 9 differences. Wrong clicks cost 3 seconds, 3 rounds total; run out of time and you start over.",
-  "老虎机（每次 30 金币）、骰宝猜大小 / 押点数、和 AI 单挑德州扑克。\\n\\n":
-    "Slots (30 coins a spin), sic bo big/small or number bets, and Texas Hold'em against AI.\\n\\n",
+  "老虎机（每次 30 金币）、骰宝猜大小 / 押点数、和 AI 单挑德州扑克。\n\n":
+    "Slots (30 coins a spin), sic bo big/small or number bets, and Texas Hold'em against AI.\n\n",
   "获得「普通渔网」！去 02 反应训练屋，25 秒内敲中 20 只地鼠就能换到普通鱼竿":
     "Got the “Basic Fishing Net”! Head to the 02 Reaction Training House and hit 20 moles in 25 seconds to trade it for the Basic Fishing Rod",
   "银色机械盔甲配发光面罩和胸口能量条，头顶转着一根小天线，像从未来穿越而来的小机器人。":
@@ -243,8 +243,8 @@ window.TH_I18N_EN = {
     "No ride yet: pick one up at the 08 Speed Motors 4S Dealership—bicycles start at 300 coins",
   "马上按 F 起身离开镜湖，被抓会罚 ⟦EXPR⟧ 金币并没收本次渔获":
     "Press F now to stand up and leave Mirror Lake—getting caught costs ⟦EXPR⟧ coins and confiscates your catch",
-  "9 发子弹打爆 9 个气球，打空一发就失败。\\n\\n通关后免费领取":
-    "Pop 9 balloons with 9 bullets; miss once and you fail.\\n\\nClear the course to claim a free",
+  "9 发子弹打爆 9 个气球，打空一发就失败。\n\n通关后免费领取":
+    "Pop 9 balloons with 9 bullets; miss once and you fail.\n\nClear the course to claim a free",
   "亮橙色三合一冲锋衣，配防风兜帽、奶黄反光条和一圈鼓鼓的小背包扣带。":
     "A bright orange 3-in-1 jacket with a windproof hood, creamy yellow reflective strips and a ring of puffy little backpack straps.",
   "冰蓝长袍镶着粉紫极光条纹，肩头竖起冰晶王冠，背后飘着两道极光光带。":
@@ -313,8 +313,8 @@ window.TH_I18N_EN = {
     ": Three dice totaling 11–17 pays 1 to 1 (triples beat both Big and Small)",
   "⟦EXPR⟧ · ⟦EXPR⟧ · 走路速度 ×⟦EXPR⟧":
     "⟦EXPR⟧ · ⟦EXPR⟧ · walking speed ×⟦EXPR⟧",
-  "上车 / 下车。\\n\\n4S 店展厅里能 3D 试驾 3 档":
-    "to get in / out.\\n\\nIn the 4S showroom you can 3D test-drive the 3 tiers of",
+  "上车 / 下车。\n\n4S 店展厅里能 3D 试驾 3 档":
+    "to get in / out.\n\nIn the 4S showroom you can 3D test-drive the 3 tiers of",
   "两关过关 · 第 3 关 12 对加赛赢了额外奖 50 金币":
     "Clear both rounds · winning the round-3, 12-pair bonus awards 50 extra coins",
   "德州扑克：和 AI 单挑，弃牌 / 跟注 / 加注 / 全下":
@@ -493,8 +493,8 @@ window.TH_I18N_EN = {
     "A tailcoat, red cape, gold epaulettes and a crown—the Phantom Thieves' highest honor.",
   "登记真实姓名，排行榜和毕业证书上都会用这个名字。":
     "Register your real name—it'll be used on the leaderboard and your graduation certificate.",
-  "翻开卡片记住图案位置，把相同的配成一对。\\n\\n":
-    "Flip the cards, remember where each picture is, and match identical ones into pairs.\\n\\n",
+  "翻开卡片记住图案位置，把相同的配成一对。\n\n":
+    "Flip the cards, remember where each picture is, and match identical ones into pairs.\n\n",
   "/ ⟦EXPR⟧ 位 · 时尚值 ⟦EXPR⟧": "/ ⟦EXPR⟧ players · Style ⟦EXPR⟧",
   "一对长长的兔耳朵加毛茸茸的小尾巴，可爱度拉满。":
     "A pair of long bunny ears and a fluffy little tail—maximum cuteness.",
@@ -657,8 +657,8 @@ window.TH_I18N_EN = {
     "Jump to a higher fountain tier (tier ⟦EXPR⟧)",
   "所有卡片都成双成对，你的脑袋像个保险柜。":
     "Every card paired up — your memory is like a vault.",
-  "才允许交易。\\n冬天湖面结冰，不能钓鱼。":
-    "before you can trade.\\nThe lake freezes in winter, so no fishing.",
+  "才允许交易。\n冬天湖面结冰，不能钓鱼。":
+    "before you can trade.\nThe lake freezes in winter, so no fishing.",
   "摩天轮缓缓转起来了，坐稳扶好！随时可下来":
     "The Ferris wheel is turning — hold on tight! You can hop off anytime",
   "本场没有获得金币，钱包余额 ⟦EXPR⟧":
@@ -1035,7 +1035,7 @@ window.TH_I18N_EN = {
   "V 第一 / 第三视角": "V First / Third Person",
   "⟦EXPR⟧ 训练规则": "⟦EXPR⟧ Training Rules",
   "⟦EXPR⟧当前学员：": "⟦EXPR⟧Current trainee: ",
-  "三个跑酷地点。\\n\\n": "three parkour locations.\\n\\n",
+  "三个跑酷地点。\n\n": "three parkour locations.\n\n",
   "入学须知 · 小镇指南": "Enrollment Info · Town Guide",
   "出 站 口 · 终 点": "STATION EXIT · FINISH",
   "拉丁派对 · 明亮轻快": "Latin party · Bright & breezy",
@@ -1208,7 +1208,7 @@ window.TH_I18N_EN = {
   "巡警就在附近！": "A patrol cop is nearby!",
   "左键 / 空格": "Left click / Space",
   已切换第一视角: "Switched to first-person view",
-  "已暂停 · 第": "Paused · Stage",
+  "已暂停 · 第 ⟦EXPR⟧ 镜": "Paused · Shot ⟦EXPR⟧",
   已经拥有这件啦: "You already own this one",
   幸运三连老虎机: "Lucky Triple Slots",
   "怎么走、怎么看": "How to move and look",
@@ -1682,12 +1682,14 @@ window.TH_I18N_EN = {
   咖啡屋: "Café",
   售票处: "Ticket Office",
   "围骰！": "Triple!",
-  "在哪：": "Where:",
+  "在哪：": "Where: ",
   夜行黑: "Night Black",
   大减价: "Big Sale",
   "天色：": "Sky:",
   娱乐场: "Casino",
-  "学员：": "Trainee:",
+  "学员：": "Trainee: ",
+  // 品牌名：防止短语回退拼成 "SmallStealofHome"
+  小偷之家: "Thief's House",
   宠物店: "Pet Shop",
   小卖部: "Snack Shop",
   小商摊: "Market Stall",
@@ -2068,4 +2070,88 @@ window.TH_I18N_EN = {
   "位学员在小镇里，点右上角「在线」就能看到是谁":
     "students are in town — tap “Online” in the top right to see who",
   "当前学员：": "Current trainee: ",
+  // ---- V11 补漏：导览倒计时 / 小商摊 / 在线玩家 / 排行榜 / 座驾 / 装备行 ----
+  "剩余 ⟦EXPR⟧ 秒": "⟦EXPR⟧s left",
+  "例如：林小满 / 李同学": "e.g. Alex / Sam",
+  // 装备升级行：名称+规格作为整段捕获组，靠这些精确词条翻译
+  "普通鱼竿（每 9 秒一条鱼）": "Basic Fishing Rod (one fish every 9 s)",
+  "中级鱼竿（每 5 秒一条鱼）": "Intermediate Fishing Rod (one fish every 5 s)",
+  "高级鱼竿（每 3 秒一条鱼）": "Advanced Fishing Rod (one fish every 3 s)",
+  "基础小偷黑袋（容量 5 个）": "Basic Thief Loot Bag (capacity 5)",
+  "中级小偷黑袋（容量 7 个）": "Intermediate Thief Loot Bag (capacity 7)",
+  "高级小偷黑袋（容量 10 个）": "Advanced Thief Loot Bag (capacity 10)",
+  // 小商摊
+  当前金币: "Current coins",
+  "已达标，可以交易": "— requirement met, you can trade",
+  "金币不足 ⟦EXPR⟧，还差": "Coins below ⟦EXPR⟧ — short by",
+  "枚，暂时不能交易；先去训练屋攒够门槛再来":
+    "more coins before you can trade; earn them in the Training Houses first",
+  // 在线玩家弹窗
+  小镇在线玩家: "Players Online in Town",
+  当前有: "There are currently",
+  "位学员在小镇里。回到小镇场景就能看到他们的角色走来走去，头顶会显示名字；他们进出训练屋、移动都会实时同步。":
+    "players in town right now. Back in town you'll see their avatars walking around with their names overhead—their moves and house visits sync live",
+  "想和朋友一起逛？把当前网址发给对方，用同一个链接打开就能在同一个小镇里相遇。":
+    "Want to explore with friends? Send them this URL—open the same link and you'll meet in the same town",
+  刷新: "Refresh",
+  回小镇: "Back to Town",
+  "在线 ⟦EXPR⟧ 人": "⟦EXPR⟧ online",
+  "邀请一位学员同行（实时排行榜学员 / 示范学员）":
+    "Invite a fellow trainee (leaderboard players / demo trainees)",
+  // 排行榜名次行
+  "/ ⟦EXPR⟧ 位 · 总资产 ⟦EXPR⟧（金币 ⟦EXPR⟧ + 车 ⟦EXPR⟧ + 装备 ⟦EXPR⟧）":
+    "/ ⟦EXPR⟧ · Total assets ⟦EXPR⟧ (coins ⟦EXPR⟧ + vehicles ⟦EXPR⟧ + gear ⟦EXPR⟧)",
+  "/ ⟦EXPR⟧ 位 · 时尚值 ⟦EXPR⟧": "/ ⟦EXPR⟧ · Style ⟦EXPR⟧",
+  // 偷菜 / 钓鱼 / 喷泉
+  "⟦EXPR⟧ 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）":
+    "⟦EXPR⟧ stashed in the loot bag! (⟦EXPR⟧/⟦EXPR⟧)",
+  "⟦EXPR⟧ 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）袋子满了，去小商摊卖掉再来":
+    "⟦EXPR⟧ stashed in the loot bag! (⟦EXPR⟧/⟦EXPR⟧) Bag full—sell at the market stall and come back",
+  "⟦EXPR⟧ 装进小偷黑袋！（⟦EXPR⟧/⟦EXPR⟧）带离田地才算安全，小心田主！":
+    "⟦EXPR⟧ stashed in the loot bag! (⟦EXPR⟧/⟦EXPR⟧) You're only safe once you leave the field—watch out for the field owner!",
+  "瞄准⟦EXPR⟧：弯腰拔菜…": "Aiming at ⟦EXPR⟧: bend down and pull…",
+  "正在弯腰拔⟦EXPR⟧… 拔起后会飞进背包":
+    "Bending down to pull up ⟦EXPR⟧… it flies into your bag once uprooted",
+  "在喷泉⟦EXPR⟧": "Fountain · ⟦EXPR⟧",
+  "冬天不能钓鱼，等春天再来；巡警照样巡逻":
+    "No fishing in winter—come back in spring; the patrol cop keeps patrolling",
+  "冬天不能钓鱼，等春天再来；巡警照样巡逻⟦EXPR⟧":
+    "No fishing in winter—come back in spring; the patrol cop keeps patrolling⟦EXPR⟧",
+  "（约每 ⟦EXPR⟧ 分钟来约 ⟦EXPR⟧ 秒，约 ⟦EXPR⟧ 秒后下一轮）":
+    "(about ⟦EXPR⟧ s roughly every ⟦EXPR⟧ min; next round in ~⟦EXPR⟧ s)",
+  // 4S 店座驾
+  "⟦EXPR⟧ 当前涂装：⟦EXPR⟧（⟦EXPR⟧）": "⟦EXPR⟧ Current paint: ⟦EXPR⟧ (⟦EXPR⟧)",
+  "未购买 · ⟦EXPR⟧ 金币": "Not owned · ⟦EXPR⟧ coins",
+  "花 ⟦EXPR⟧ 金币买下，合计 ⟦EXPR⟧ 金币，买完还剩 ⟦EXPR⟧ 金币，并直接设为当前座驾。":
+    "Buy for ⟦EXPR⟧ coins—total ⟦EXPR⟧ coins, ⟦EXPR⟧ left after purchase—and it's set as your current ride",
+  "花 ⟦EXPR⟧ 金币买下皮肤「⟦EXPR⟧」，合计 ⟦EXPR⟧ 金币，买完还剩 ⟦EXPR⟧ 金币，并直接设为当前座驾。":
+    "Buy with the “⟦EXPR⟧” skin for ⟦EXPR⟧ coins—total ⟦EXPR⟧ coins, ⟦EXPR⟧ left after purchase—and it's set as your current ride",
+  "和「⟦EXPR⟧」皮肤": "with the “⟦EXPR⟧” skin",
+  "买到「⟦EXPR⟧」！已设为座驾（走路速度 ×⟦EXPR⟧），回小镇按 R 上车":
+    "Bought the “⟦EXPR⟧”! Set as your ride (walking speed ×⟦EXPR⟧)—press R in town to get in",
+  // 标题页存档行（学员名后的进度尾巴）
+  "· 训练进度：已通过 ⟦EXPR⟧ / 5 栋训练屋，继续加油！":
+    "· Progress: ⟦EXPR⟧ / 5 Training Houses cleared—keep it up!",
+  "· 训练进度：已通过 ⟦EXPR⟧ / 5 栋训练屋 · 已毕业！":
+    "· Progress: ⟦EXPR⟧ / 5 Training Houses cleared · Graduated!",
+  "· 全新学员档案 · 五栋训练屋等你来挑战":
+    "· New trainee profile · Five Training Houses await your challenge",
+  // ---- 导览视频 what 文本按 \n 拆成 <br> 分段，段落是独立文本节点，需要逐段词条 ----
+  "25 秒内敲中 12 只地鼠，别敲戴警帽的诱饵鼠。":
+    "Whack 12 moles within 25 seconds—don't hit the decoy moles wearing police caps.",
+  "拿到渔网后，这里会开启「鱼竿挑战」：25 秒敲中 20 只地鼠，就能拿到":
+    "Once you have the net, the “Fishing Rod Challenge” opens here: whack 20 moles in 25 seconds to earn the ",
+  通关后免费领取: "Clear it to claim a free",
+  "用金币换新衣服和整套套装，试穿喜欢再买，时尚值越高时尚排行榜越靠前。":
+    "Spend coins on new clothes and full outfits—try them on and buy what you like; higher Style ranks you higher on the Style Leaderboard.",
+  "切到「装备升级」页签还能升级：中级鱼竿 90 / 高级鱼竿 150，中级黑袋 60 / 高级黑袋 90。":
+    "The “Gear Upgrades” tab also sells upgrades: Intermediate Rod 90 / Advanced Rod 150, Intermediate Loot Bag 60 / Advanced Loot Bag 90.",
+  "4S 店展厅里能 3D 试驾 3 档":
+    "The 4S showroom lets you 3D test-drive 3 tiers of",
+  "（走来 3 秒、停留 4 秒、走回 3 秒），感叹号亮起赶紧起身，被抓罚 50 金币并没收本次渔获。":
+    "(3 s to walk over, 4 s lingering, 3 s back). When the exclamation mark lights up, get up fast—getting caught costs 50 coins and confiscates this trip's catch.",
+  "：按 F 摘玉米（20 金币）和白菜（15 金币），田主每 10 秒出门巡查，被抓扣 100 金币。":
+    ": press F to pick corn (20 coins) and cabbage (15 coins). The field owner patrols every 10 s—getting caught costs 100 coins.",
+  "才允许交易。": "before trading is allowed.",
+  "冬天湖面结冰，不能钓鱼。": "In winter the lake freezes over—no fishing.",
 };

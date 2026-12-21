@@ -128,8 +128,10 @@
   }
 
   // ---------------- DOM 文本 / 属性自动翻译 ----------------
+  // input 不在排除列表里：输入框没有子文本节点，翻译器只会动 placeholder 等属性，
+  // 用户已经输入的 value 永远不会被翻译
   const SKIP =
-    "script,style,noscript,textarea,input,select,option,.no-i18n,[data-no-i18n],.br-name b,.br-ava,.title-houses";
+    "script,style,noscript,textarea,select,option,.no-i18n,[data-no-i18n],.br-name b,.br-ava,.title-houses";
   const textRec = new WeakMap();
   const attrRec = new WeakMap();
   const ATTRS = ["placeholder", "title", "aria-label", "alt"];

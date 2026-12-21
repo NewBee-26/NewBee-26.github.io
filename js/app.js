@@ -556,7 +556,10 @@
     const ab = assetBreakdown();
     return {
       playerId: playerId,
-      name: playerName || "未登记学员",
+      // 占位名要本地化：榜单的名字列故意不做 DOM 翻译（保护玩家真名），只能在源头给英文
+      name:
+        playerName ||
+        (TH.i18n && TH.i18n.isEn() ? "Unregistered Trainee" : "未登记学员"),
       coins: coins,
       fashion: currentFashion(),
       completed: completed.size,
@@ -1681,7 +1684,21 @@
     } else if (mode === "create") renderCreateOptions();
     if (tour) renderTourFrame();
     updateLockUi();
+    applySpotVsLang();
   }
+  // 找不同中间的分隔牌：三个字是独立文本节点，逐字机翻会变成 "Find No Same"，
+  // 所以容器标了 data-no-i18n，这里按语言整体写入「找不同 / SPOT」
+  function applySpotVsLang() {
+    const el = document.querySelector(".spot-vs");
+    if (el)
+      el.innerHTML =
+        currentLang() === "en" ? "S<br>P<br>O<br>T" : "找<br>不<br>同";
+  }
+  // 直接调 TH.i18n.setLang（不走 setLangUi）时也要跟着换
+  if (window.TH && TH.i18n && TH.i18n.onChange)
+    TH.i18n.onChange(function () {
+      applySpotVsLang();
+    });
   function setLangUi(next) {
     const nl = next === "en" ? "en" : "zh";
     if (window.TH && TH.i18n) TH.i18n.setLang(nl);
@@ -3132,7 +3149,7 @@
             ? TH.World.modeLabel(p.mode)
             : "小镇";
         return `<div class="board-row online-row${isMe ? " me" : ""}"><span class="br-rank">${i + 1}</span>
-        <span class="br-name"><span class="br-ava" style="background:${av}">${esc(String(p.name || "?").slice(0, 1))}</span><b>${esc(p.name || "匿名学员")}</b>${isMe ? '<span class="br-tag">我</span>' : ""}</span>
+        <span class="br-name"><span class="br-ava" style="background:${av}">${esc(String(p.name || "?").slice(0, 1))}</span><b>${esc(p.name || (TH.i18n && TH.i18n.isEn() ? "Anonymous Trainee" : "匿名学员"))}</b>${isMe ? '<span class="br-tag">我</span>' : ""}</span>
         <span class="or-where">${esc(where)}</span>
         <span class="br-coins">${TH.iconImg("coin", null, 15)}${Math.floor(p.coins || 0)}</span></div>`;
       })
@@ -3204,6 +3221,7 @@
     document.body.dataset.mode = "title";
     Town.showTitle();
     updateTitleUI();
+    applySpotVsLang();
     openLangGate();
     freeHintUntil = 0;
     lockKey = "";
