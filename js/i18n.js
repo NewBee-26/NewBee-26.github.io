@@ -318,6 +318,15 @@
     setLang: setLang,
     t: translateStr,
     tr: translateStr,
+    // 每帧刷新的界面文字用它写：直接写入「已翻译好」的文本，内容没变就不碰 DOM。
+    // 如果每帧写回中文、再由观察器翻成英文，按钮里的文本节点会每帧被换掉；
+    // 浏览器在按下和松开之间发现被按的文字节点没了，就不派发 click —— 表现为「有按压动效但点击无效」。
+    setText: function (el, zh) {
+      if (!el) return;
+      const s = String(zh);
+      const out = lang === "en" && CJK.test(s) ? translateStr(s) : s;
+      if (el.textContent !== out) el.textContent = out;
+    },
     onChange: onChange,
     onCanvasRedraw: onCanvasRedraw,
     redraw: function () {

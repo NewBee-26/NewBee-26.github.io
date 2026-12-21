@@ -168,6 +168,7 @@ button{touch-action:manipulation;}
 .brand-chip{display:flex;gap:10px;align-items:center;background:rgba(255,250,240,.94);border:3px solid var(--ink);border-radius:14px;padding:6px 14px 6px 7px;box-shadow:0 4px 0 rgba(120,90,50,.4);color:var(--ink);}
 .brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(180deg,#ffd45c,#ff9d2e);color:#2a1d2e;font-family:"Arial Black","PingFang SC",sans-serif;font-size:19px;
   display:flex;align-items:center;justify-content:center;border:2px solid #1b1730;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);}
+.brand-mark .px-icon{width:22px;height:22px;image-rendering:pixelated;display:block;}
 .brand-chip b{display:block;font-size:15px;line-height:1.25;color:#1b1730;}
 .brand-chip small{display:block;font-size:11px;color:#7a6a52;font-weight:700;}
 .town-tr{position:absolute;right:18px;top:16px;display:flex;align-items:flex-start;gap:10px;pointer-events:none;}
@@ -1330,14 +1331,19 @@ body.lowfx .modal-layer{background:rgba(52,40,34,.5);}
 @keyframes coastRush{from{transform:rotate(0deg) scale(.94);}to{transform:rotate(5deg) scale(1.06);}}
 .coaster-fx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 80%,rgba(255,255,255,.1));}
 
-.modal.tour{width:min(820px,96vw);max-height:94vh;padding:0;overflow:hidden;background:linear-gradient(180deg,#fff7e6,#f2e3c6);color:#2a2140;border-color:#1b1730;}
+/* 导览弹窗：顶栏 / 进度条 / 圆点 / 按钮固定，只有中间的地图+讲解区滚动。
+   英文比中文长 30~40%，720p 这类矮窗口里内容会超出 94vh；按钮若跟着内容一起被推到折线以下，
+   用户根本看不到也点不到（上一版只把弹窗改成可滚动，按钮仍然在折线以下）。 */
+.modal.tour{width:min(820px,96vw);max-height:94vh;padding:0;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff7e6,#f2e3c6);color:#2a2140;border-color:#1b1730;}
 .tour-top{display:flex;align-items:center;gap:10px;padding:12px 18px 10px;background:linear-gradient(90deg,#ffe6a8,#ffd98a);border-bottom:2px dashed #d9c6a2;}
 .tour-rec{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#c2383f;}
 .tour-rec i{width:9px;height:9px;border-radius:50%;background:#ff5a5f;box-shadow:0 0 0 3px rgba(255,90,95,.25);animation:tourRec 1s ease-in-out infinite;}
 @keyframes tourRec{50%{opacity:.35;}}
 .tour-top b{font-size:14.5px;letter-spacing:.06em;color:#3a2a12;}
 .tour-top .tour-count{margin-left:auto;font-size:12.5px;font-weight:900;color:#6b5a3a;white-space:nowrap;}
-.tour-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;padding:16px 18px 12px;min-height:318px;align-items:center;}
+.tour-top,.tour-bar,.tour-dots,.tour-actions{flex:none;}
+.tour-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;padding:16px 18px 12px;min-height:0;align-items:center;
+  flex:1 1 auto;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-gutter:stable;}
 .tour-map{width:100%;aspect-ratio:1/1;max-height:330px;border-radius:16px;border:3px solid #1b1730;background:#1d1840;box-shadow:0 5px 0 rgba(27,23,48,.3),inset 0 0 0 2px rgba(255,255,255,.06);display:block;}
 .tour-info{min-width:0;}
 .tour-pill{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:#1b1730;background:var(--tc,#ffc94a);padding:3px 11px;border-radius:999px;box-shadow:0 0 0 2px rgba(27,23,48,.18);}

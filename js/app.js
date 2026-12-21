@@ -778,6 +778,14 @@
   }
 
   // ---------------- 小工具 ----------------
+  // 每帧刷新的文字统一走它：直接写译文，内容没变就不碰 DOM。
+  // 英文模式下若每帧写回中文、再让 i18n 观察器翻成英文，按钮的文本节点会每帧被替换，
+  // 浏览器因此丢掉 click —— 按钮有按压动效却点不动。详见 js/i18n.js 里的 setText。
+  function setUiText(el, t) {
+    if (!el) return;
+    if (TH.i18n && TH.i18n.setText) TH.i18n.setText(el, t);
+    else el.textContent = t;
+  }
   function showToast(text, ms) {
     const el = $("toast");
     el.textContent = text;
@@ -1685,6 +1693,7 @@
     if (tour) renderTourFrame();
     updateLockUi();
     applySpotVsLang();
+    applyBrandLang();
   }
   // 找不同中间的分隔牌：三个字是独立文本节点，逐字机翻会变成 "Find No Same"，
   // 所以容器标了 data-no-i18n，这里按语言整体写入「找不同 / SPOT」
@@ -1694,10 +1703,19 @@
       el.innerHTML =
         currentLang() === "en" ? "S<br>P<br>O<br>T" : "找<br>不<br>同";
   }
+  // HUD 品牌标：英文模式下汉字「偷」换成像素面罩 icon（标了 data-no-i18n，内容按语言写）
+  function applyBrandLang() {
+    const el = document.querySelector(".brand-mark");
+    if (!el) return;
+    if (currentLang() === "en" && TH.iconImg)
+      el.innerHTML = TH.iconImg("mask", "", 22);
+    else el.textContent = "偷";
+  }
   // 直接调 TH.i18n.setLang（不走 setLangUi）时也要跟着换
   if (window.TH && TH.i18n && TH.i18n.onChange)
     TH.i18n.onChange(function () {
       applySpotVsLang();
+      applyBrandLang();
     });
   function setLangUi(next) {
     const nl = next === "en" ? "en" : "zh";
@@ -3222,6 +3240,7 @@
     Town.showTitle();
     updateTitleUI();
     applySpotVsLang();
+    applyBrandLang();
     openLangGate();
     freeHintUntil = 0;
     lockKey = "";
@@ -3389,18 +3408,20 @@
         : "背景音乐";
     const tb = $("btn-music-title"),
       mb = $("town-music-btn");
+    setUiText(tb, t);
     if (tb) {
-      if (tb.textContent !== t) tb.textContent = t;
       tb.classList.toggle("on", musicOn);
       tb.title = tip;
     }
+    setUiText(mb, t);
     if (mb) {
-      if (mb.textContent !== t) mb.textContent = t;
       mb.classList.toggle("on", musicOn);
       mb.title = tip;
     }
-    const pm = document.querySelector('#modal [data-act="toggle-music"]');
-    if (pm) pm.textContent = pauseMusicLabel();
+    setUiText(
+      document.querySelector('#modal [data-act="toggle-music"]'),
+      pauseMusicLabel(),
+    );
   }
   function toggleMusic() {
     musicOn = !musicOn;
@@ -4219,13 +4240,11 @@
       if (r) {
         actBtn.classList.remove("hidden");
         actBtn.disabled = false;
-        const t = (isCoarse() ? "" : "F / ESC · ") + "提前下来";
-        if (actBtn.textContent !== t) actBtn.textContent = t;
+        setUiText(actBtn, (isCoarse() ? "" : "F / ESC · ") + "提前下来");
       } else if (s) {
         actBtn.classList.remove("hidden");
         actBtn.disabled = false;
-        const t = (isCoarse() ? "" : "F · ") + s.label;
-        if (actBtn.textContent !== t) actBtn.textContent = t;
+        setUiText(actBtn, (isCoarse() ? "" : "F · ") + s.label);
       } else if (!actBtn.classList.contains("hidden")) {
         actBtn.classList.add("hidden");
         actBtn.disabled = false;
@@ -5788,11 +5807,9 @@
       pbtn = $("tour-pause"),
       fin = $("tour-finish"),
       note = $("tour-note");
-    if (pill) {
-      pill.textContent = s.tag;
-      pill.style.setProperty("--tc", s.color || "#ffc94a");
-    }
-    if (title && title.textContent !== s.title) title.textContent = s.title;
+    setUiText(pill, s.tag);
+    if (pill) pill.style.setProperty("--tc", s.color || "#ffc94a");
+    setUiText(title, s.title);
     if (where) {
       const h = "<b>在哪：</b>" + s.where;
       if (where.dataset.h !== h) {
@@ -5813,12 +5830,14 @@
         keysEl.innerHTML = s.keys || "";
       }
     }
-    if (count)
-      count.textContent = tour.done
+    setUiText(
+      count,
+      tour.done
         ? "播放完毕"
         : tour.paused
           ? "已暂停 · 第 " + (i + 1) + " / " + tour.slides.length + " 镜"
-          : "剩余 " + remain + " 秒";
+          : "剩余 " + remain + " 秒",
+    );
     if (fill) fill.style.width = (prog * 100).toFixed(1) + "%";
     if (dots) {
       if (dots.children.length !== tour.slides.length)
@@ -5831,12 +5850,12 @@
     }
     if (pbtn) {
       if (pbtn.hidden !== !!tour.done) pbtn.hidden = !!tour.done;
-      const pt = tour.paused ? "继续播放" : "暂停一下";
-      if (pbtn.textContent !== pt) pbtn.textContent = pt;
+      setUiText(pbtn, tour.paused ? "继续播放" : "暂停一下");
     }
     if (fin) {
       if (fin.hidden === tour.done) fin.hidden = !tour.done;
-      const ft =
+      setUiText(
+        fin,
         mode === "town"
           ? tour.pauseBefore
             ? "继续探索"
@@ -5845,17 +5864,17 @@
             ? "回到标题"
             : mode === "intro"
               ? "继续登记"
-              : "继续";
-      if (fin.textContent !== ft) fin.textContent = ft;
+              : "继续",
+      );
     }
-    if (note) {
-      const nt = tour.done
+    setUiText(
+      note,
+      tour.done
         ? "看完啦！点右边按钮关闭导览。"
         : tour.paused
           ? "已暂停，可以慢慢看这一镜，看完点「继续播放」。"
-          : "新手导览要完整看完；想认真看这一镜，随时点「暂停一下」。";
-      if (note.textContent !== nt) note.textContent = nt;
-    }
+          : "新手导览要完整看完；想认真看这一镜，随时点「暂停一下」。",
+    );
     if (tour.ctx) drawTourMap(tour.ctx, 420, 420, s, tour.animT, tour.geo);
   }
   function stepTour(dt) {

@@ -25,8 +25,10 @@ window.TH_I18N_EN = {
     "Lesson 1: How do you shake a cop? When training starts, sprint down the town's back alleys with a cop hot on your tail. Hit an obstacle once and the cop closes in fast; hit one a second time and you're caught! There are coins to grab along the way—they go straight into your wallet when you finish. Then hit the Wardrobe for a new look.",
   "用金币换新衣服和整套套装，试穿喜欢再买，时尚值越高时尚排行榜越靠前。\n\n切到「装备升级」页签还能升级：中级鱼竿 90 / 高级鱼竿 150，中级黑袋 60 / 高级黑袋 90。":
     "Spend coins on new clothes and full outfits—try them on first and buy what you like. Higher style puts you higher on the Style Leaderboard.\n\nSwitch to the “Gear Upgrade” tab to upgrade too: Intermediate Rod 90 / Advanced Rod 150, Intermediate Loot Bag 60 / Advanced Loot Bag 90.",
-  "。小镇整体扩建了一圈：广场外是训练屋环，再往外是外环大道和公园景区。五栋训练屋全部通过、集齐五枚徽章就能毕业！\n\n地图上每个数字就是对应的房子，跟着石板路走很快就能到。":
-    ". The town has been expanded: outside the plaza is the Training House ring, and beyond that the outer ring road and park attractions. Clear all five Training Houses and collect all five badges to graduate!\n\nEach number on the map marks its building—follow the cobblestone path and you'll get there in no time.",
+  "。小镇整体扩建了一圈：广场外是训练屋环，再往外是外环大道和公园景区。五栋训练屋全部通过、集齐五枚徽章就能毕业！":
+    ". The town has been expanded: outside the plaza is the Training House ring, and beyond that the outer ring road and park attractions. Clear all five Training Houses and collect all five badges to graduate!",
+  "地图上每个数字就是对应的房子，跟着石板路走很快就能到。":
+    "Each number on the map marks its building—follow the cobblestone path and you'll get there in no time.",
   "在 4S 店买了车辆后，按 R 或点右上角「座驾」按钮上车，骑上后按走路速度的 1.1 / 1.2 倍前进，撞到东西就开不动；再按一次 R 下车。骑车 / 开车时不能摘菜。":
     "After buying a vehicle at the 4S dealership, press R or tap the “Ride” button in the top right to get in. You'll move at 1.1× / 1.2× walking speed and stall if you hit something; press R again to get out. You can't pick crops while riding or driving.",
   "最后一课：把看过的东西记在心里。翻开卡片，记住图案的位置，把成对的卡片全部配对吧。通过 6 对、8 对两关就算过关；第 3 关 12 对是加赛，通过了额外奖励 50 金币。":
@@ -988,7 +990,7 @@ window.TH_I18N_EN = {
     "coins — go earn some at the Training House first!",
   "* 必填，1–12 个字": "* Required, 1–12 characters",
   "08 极速汽车 4S 店": "08 Speed Motors 4S Dealership",
-  "PAUSED · 暂停中": "PAUSED · Paused",
+  "PAUSED · 暂停中": "PAUSED",
   "TizzyT / 万妮达": "TizzyT / Vinida",
   "— 今晚，轮到你入学 —": "— Tonight, it's your turn to enroll —",
   "中途离桌，当前底池不退。":
@@ -1252,6 +1254,8 @@ window.TH_I18N_EN = {
   ">入座并带入": ">Sit down and buy in for",
   "AI 补充了": "AI topped up",
   "F · 乘坐": "F · Ride",
+  // 互动按钮：「F · 」后面的标签整条翻译，避免「乘坐」「摩天轮」各自替换后粘成 "RideFerris Wheel"
+  "F · ⟦EXPR⟧": "F · ⟦EXPR⟧",
   "R&B 说唱": "R&B Rap",
   "T1 航站楼": "Terminal T1",
   "」胜过你的「": "” beats your “",
