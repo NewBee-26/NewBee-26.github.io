@@ -57,6 +57,7 @@
     <div class="step-chip">学员登记</div>
     <h3>欢迎入学，小偷学员</h3>
     <p class="intro-sub">登记真实姓名，排行榜和毕业证书上都会用这个名字。</p>
+    <div class="intro-scroll">
     <div class="reg-steps">
       <div class="reg-step"><span class="rs-idx">1</span><div><b>看懂小镇指南</b><small>怎么走、怎么看、五栋训练屋怎么玩</small></div></div>
       <div class="reg-step"><span class="rs-idx">2</span><div><b>登记真实姓名</b><small>填好后自动进入实时资产排行榜</small></div></div>
@@ -69,10 +70,14 @@
       </div>
       <div class="name-hit" id="name-hint">这个名字会显示在实时排行榜和毕业证书上，方便同学认出你。</div>
     </div>
-    <div class="intro-actions">
+    <div class="intro-sub-actions">
       <button id="btn-intro-tour" class="btn btn-ghost" type="button">看新手导览视频</button>
       <button id="btn-intro-guide" class="btn btn-ghost" type="button">再看一遍《入学须知》</button>
       <button id="btn-intro-back" class="btn btn-ghost" type="button">返回标题</button>
+    </div>
+    </div>
+    <!-- 主按钮单独一行、不跟着滚动：窗口再矮也始终看得见「登记完成」 -->
+    <div class="intro-actions">
       <button id="btn-intro-ok" class="btn btn-primary btn-lg" type="button">登记完成 · 去打造小偷容貌</button>
     </div>
   </div>

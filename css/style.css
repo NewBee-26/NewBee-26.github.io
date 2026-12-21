@@ -94,7 +94,7 @@ button{touch-action:manipulation;}
   background:linear-gradient(180deg,#261f4a,#1b1736);border:3px solid #0d0a20;border-radius:20px;padding:20px 22px 20px;
   box-shadow:0 9px 0 rgba(8,6,20,.6),inset 0 0 0 2px rgba(255,255,255,.07);}
 .create-head{flex:none;margin-bottom:12px;}
-.create-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px;}
+.create-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;padding-right:4px;}
 .step-chip{display:inline-block;background:#3f8cff;border:2px solid #0d0a20;color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;padding:3px 10px;border-radius:999px;}
 .create-head h2{margin:7px 0 4px;font-family:"Arial Black","PingFang SC",sans-serif;font-size:24px;color:#fff4dc;line-height:1.2;}
 .create-head p{margin:0;font-size:12.5px;line-height:1.6;color:#cbbfe6;font-weight:600;}
@@ -406,8 +406,9 @@ button{touch-action:manipulation;}
   .create-left{left:12px;top:12px;bottom:auto;max-width:62vw;}
   .preview-name{font-size:18px;margin-top:6px;}
   .preview-note{display:none;}
-  .create-panel{left:10px;right:10px;top:auto;bottom:10px;transform:none;width:auto;max-height:68vh;padding:13px 14px 14px;display:block;overflow-y:auto;}
-  .create-scroll{overflow:visible;padding-right:0;}
+  /* 手机上同样只滚中间选项，「随机换装 / 返回 / 出发」按钮行固定在面板底部 */
+  .create-panel{left:10px;right:10px;top:auto;bottom:10px;transform:none;width:auto;max-height:68vh;padding:13px 14px 14px;display:flex;flex-direction:column;overflow:hidden;}
+  .create-scroll{overflow-y:auto;padding-right:0;}
   .create-head{margin-bottom:8px;}
   .create-head h2{font-size:19px;margin:5px 0 0;}
   .create-head p{display:none;}
@@ -605,11 +606,13 @@ body[data-mode="shop"] #scene{cursor:default;}
 .intro-left p{font-size:14.5px;line-height:1.8;font-weight:700;color:#3f3652;margin:0 0 10px;text-shadow:0 1px 0 rgba(255,255,255,.7),0 0 10px rgba(255,248,236,.9);}
 .intro-left .intro-tip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#8a5a12;background:rgba(255,250,240,.94);
   border:2px solid #d9c6a2;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 rgba(146,112,66,.25);}
-.intro-panel{position:absolute;right:max(22px,3.2vw);top:50%;transform:translateY(-50%);width:min(500px,45vw);max-height:94vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+/* 面板只让中间内容滚动，底部「登记完成」按钮行固定：英文文字更长、窗口较矮时按钮也不会被挤出面板 */
+.intro-panel{position:absolute;right:max(22px,3.2vw);top:50%;transform:translateY(-50%);width:min(500px,45vw);max-height:94vh;overflow:hidden;
   display:flex;flex-direction:column;color:var(--ink);
   background:linear-gradient(180deg,#fffbf2,#f7ecd6);border:3px solid var(--ink);border-radius:22px;padding:18px 22px 18px;
   box-shadow:0 9px 0 rgba(146,112,66,.36),inset 0 0 0 3px rgba(255,255,255,.65);}
 .intro-panel > *{flex:none;}
+.intro-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
 .intro-panel .step-chip{background:#2ec4b6;color:#fff;border-color:#1b1730;padding:4px 12px;font-size:12px;}
 .intro-panel h3{margin:8px 0 3px;font-family:"Arial Black","PingFang SC",sans-serif;font-size:25px;color:#1b1730;line-height:1.2;letter-spacing:.02em;}
 .intro-panel .intro-sub{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:#7a6a52;font-weight:700;}
@@ -629,8 +632,12 @@ body[data-mode="shop"] #scene{cursor:default;}
 .name-input.err{border-color:#e04a52;animation:shake .34s linear;}
 .name-hit{margin-top:6px;font-size:12.5px;font-weight:700;color:#7a6a52;line-height:1.5;}
 .name-hit.err{color:#c93840;font-weight:900;}
-.intro-actions{display:flex;gap:11px;justify-content:flex-end;flex-wrap:wrap;}
+.intro-sub-actions{display:flex;gap:11px;justify-content:flex-end;flex-wrap:wrap;}
+.intro-sub-actions .btn{flex:1 1 auto;}
+.intro-actions{flex:none;display:flex;gap:11px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;}
 .intro-actions .btn{flex:1 1 auto;}
+/* 英文标签较长：窗口窄时主按钮文字换行，不被面板裁掉 */
+#btn-intro-ok{white-space:normal;line-height:1.25;text-align:center;}
 #btn-intro-guide{flex:1 1 100%;}
 #btn-board-title{align-self:flex-start;}
 
@@ -693,7 +700,11 @@ body[data-mode="shop"] #scene{cursor:default;}
   .intro-left h2{font-size:24px;margin-bottom:6px;}
   .intro-left p{font-size:12.5px;line-height:1.6;margin-bottom:8px;}
   .intro-left .intro-tip{display:none;}
-  .intro-panel{position:static;transform:none;width:auto;max-height:none;overflow:visible;display:block;margin:10px 10px 12px;padding:14px 14px 15px;}
+  /* 手机上整页滚动：「登记完成」按钮吸在屏幕底部，任何位置都能点到 */
+  .intro-panel{position:static;transform:none;width:auto;max-height:none;overflow:visible;display:block;margin:10px 10px 12px;padding:14px 14px 0;}
+  html[lang="en"] .intro-panel{padding:14px 14px 0;}
+  .intro-scroll{overflow:visible;}
+  .intro-actions{position:sticky;bottom:0;margin-top:4px;padding:10px 0 15px;background:#f7ecd6;box-shadow:0 -8px 10px -6px rgba(146,112,66,.4);}
   .intro-panel h3{font-size:20px;}
   .board-cols,.board-row{grid-template-columns:36px minmax(0,1.4fr) minmax(0,.9fr) 54px 46px;gap:4px;padding-left:7px;padding-right:7px;}
   .board-row.asset-row{grid-template-columns:32px minmax(0,1.35fr) minmax(0,1fr) 52px 40px;row-gap:3px;}
@@ -1482,8 +1493,8 @@ html[lang="en"] .reg-step b{font-size:14px;}
 html[lang="en"] .reg-step small{font-size:11.5px;line-height:1.35;}
 html[lang="en"] .name-field{padding:9px 12px 10px;margin-bottom:10px;}
 html[lang="en"] .name-field label{font-size:12px;}
-html[lang="en"] .intro-actions{gap:8px;}
-html[lang="en"] .intro-actions .btn{padding:9px 14px;font-size:14px;}
+html[lang="en"] .intro-sub-actions,html[lang="en"] .intro-actions{gap:8px;}
+html[lang="en"] .intro-sub-actions .btn,html[lang="en"] .intro-actions .btn{padding:9px 14px;font-size:14px;}
 html[lang="en"] #btn-intro-ok{font-size:16px;padding:11px 16px;}
 @media (max-height: 760px) and (min-width: 981px){
   .intro-panel{padding:13px 18px;}
@@ -1491,8 +1502,8 @@ html[lang="en"] #btn-intro-ok{font-size:16px;padding:11px 16px;}
   .reg-steps{gap:6px;margin-bottom:9px;}
   .reg-step{padding:6px 10px;}
   .name-field{margin-bottom:9px;padding:9px 12px 10px;}
-  .intro-actions{gap:8px;}
-  .intro-actions .btn{padding:9px 14px;font-size:14px;}
+  .intro-sub-actions,.intro-actions{gap:8px;}
+  .intro-sub-actions .btn,.intro-actions .btn{padding:9px 14px;font-size:14px;}
   #btn-intro-ok{font-size:16px;padding:11px 16px;}
 }
 
