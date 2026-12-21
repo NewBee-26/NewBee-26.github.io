@@ -91,6 +91,8 @@
     savedSeasonT = 0,
     tutorialSeen = false;
   let tour = null;
+  // 开局「小镇还有三处好玩的」预告卡片：只在首次进镇、导览结束后显示一次
+  let perkCardSeen = false;
   let seasonParts = [],
     seasonFxSeason = "",
     seasonFxCleared = false,
@@ -319,6 +321,7 @@
       if (d && Number.isFinite(d.seasonT))
         savedSeasonT = Math.max(0, Number(d.seasonT));
       if (d && d.tutorialSeen === true) tutorialSeen = true;
+      if (d && d.perkCardSeen === true) perkCardSeen = true;
       if (d && Array.isArray(d.vehicles))
         d.vehicles.forEach((id) => {
           if (TH.vehicleById[id]) vehicles.add(id);
@@ -392,6 +395,7 @@
           season: season,
           seasonT: seasonT,
           tutorialSeen: tutorialSeen,
+          perkCardSeen: perkCardSeen,
           vehicles: Array.from(vehicles),
           carSkins: Array.from(carSkins),
           vehicleSkins: vehicleSkins,
@@ -1344,6 +1348,17 @@
         break;
       case "tour-finish":
         finishTutorial(false);
+        break;
+      case "perk-ok":
+        // 预告卡片看完：记进存档（只出现一次），关闭后接着弹「下一站」指引
+        perkCardSeen = true;
+        saveGame();
+        closeModal();
+        paused = false;
+        Town.clearKeys();
+        updateLockUi();
+        if (mode === "town" && !showGoalToast())
+          showToast("导览看完了，开始探索小镇吧！", 2200);
         break;
       case "graduate-town": {
         closeModal();
@@ -5911,9 +5926,64 @@
     else Sfx.ok();
     if (mode === "town") {
       showFreeHint(9000);
-      if (!skipped && !showGoalToast())
+      // 首次进镇：导览一结束就告诉新手「训练之外还有三处好玩的」，看完再给下一站指引
+      if (!perkCardSeen) openPerkCard();
+      else if (!skipped && !showGoalToast())
         showToast("导览看完了，开始探索小镇吧！", 2200);
     }
+  }
+  // ---------------- 开局玩法预告卡片（只显示一次） ----------------
+  // 文案都按「实际解锁条件」写：只有赌场要五枚徽章，偷菜 / 偷钓更早就能玩
+  function perkCardHtml() {
+    const rows = [
+      [
+        "crop",
+        "#9fd86a",
+        "偷菜 · 私人田地",
+        "通关 03 神射训练屋就能领到小偷黑袋，去东南边的私人田地拔玉米和白菜，小心田主巡查。",
+      ],
+      [
+        "fish",
+        "#4fc9f4",
+        "偷钓 · 镜湖",
+        "01 闪避训练屋选车站场景通关拿渔网，再到 02 反应训练屋 25 秒敲中 20 只地鼠换鱼竿，就能去西北镜湖坐下偷偷钓鱼。",
+      ],
+      [
+        "dice",
+        "#ff8a3d",
+        "赌场 · 好运娱乐场",
+        "五栋训练屋全部通关，再把右上角「天色」切到黄昏或夜晚才开门：老虎机、骰宝、和 AI 玩德州扑克。",
+      ],
+    ];
+    const list = rows
+      .map(
+        (r) =>
+          `<div class="perk-row"><span class="perk-ico" style="--c:${r[1]}">${TH.iconImg(r[0], null, 30)}</span><div><b>${r[2]}</b><small>${r[3]}</small></div></div>`,
+      )
+      .join("");
+    return `<div class="perk-scroll">
+        <div class="modal-head">
+          <div class="modal-badge">${TH.iconImg("map", null, 36)}</div>
+          <div>
+            <div class="modal-kicker">小镇玩法预告</div>
+            <h2>训练之外，还有三处好玩的</h2>
+          </div>
+        </div>
+        <div class="perk-list">${list}</div>
+      </div>
+      <div class="modal-actions center">
+        <button class="btn btn-primary btn-lg" data-act="perk-ok" type="button">知道了，先去训练</button>
+      </div>`;
+  }
+  function openPerkCard() {
+    paused = true;
+    padVelX = 0;
+    padVelY = 0;
+    Town.clearKeys();
+    // ESC 等同点「知道了」，避免习惯按 ESC 的人卡在这里
+    showModal(perkCardHtml(), "perk", "spot", () => modalAction("perk-ok"));
+    exitLock();
+    updateLockUi();
   }
   function drawTourMap(ctx, W, H, slide, animT, geo) {
     const pad = 12;

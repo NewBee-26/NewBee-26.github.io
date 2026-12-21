@@ -2158,4 +2158,17 @@ window.TH_I18N_EN = {
     ": press F to pick corn (20 coins) and cabbage (15 coins). The field owner patrols every 10 s—getting caught costs 100 coins.",
   "才允许交易。": "before trading is allowed.",
   "冬天湖面结冰，不能钓鱼。": "In winter the lake freezes over—no fishing.",
+  // 开局玩法预告卡片
+  小镇玩法预告: "Town activities ahead",
+  "训练之外，还有三处好玩的": "Three more things to do beyond training",
+  "偷菜 · 私人田地": "Crop stealing · Private Field",
+  "通关 03 神射训练屋就能领到小偷黑袋，去东南边的私人田地拔玉米和白菜，小心田主巡查。":
+    "Clear the 03 Sharpshooter Training House to claim the Thief Loot Bag, then pull up corn and cabbage at the Private Field in the southeast—just watch out for the field owner's patrol.",
+  "偷钓 · 镜湖": "Sneaky fishing · Mirror Lake",
+  "01 闪避训练屋选车站场景通关拿渔网，再到 02 反应训练屋 25 秒敲中 20 只地鼠换鱼竿，就能去西北镜湖坐下偷偷钓鱼。":
+    "Clear the Station course at the 01 Dodge Training House to get the fishing net, then hit 20 moles in 25 s at the 02 Reaction Training House to trade for the Basic Fishing Rod—then sit down and fish on the sly at Mirror Lake in the northwest.",
+  "赌场 · 好运娱乐场": "Casino · Lucky Casino",
+  "五栋训练屋全部通关，再把右上角「天色」切到黄昏或夜晚才开门：老虎机、骰宝、和 AI 玩德州扑克。":
+    "Opens only after you clear all five Training Houses and switch “Time of Day” in the top right to dusk or night: slot machines, sic bo, and Texas Hold'em against the AI.",
+  "知道了，先去训练": "Got it — training first",
 };
